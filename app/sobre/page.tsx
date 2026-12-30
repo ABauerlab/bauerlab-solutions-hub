@@ -1,24 +1,16 @@
-import Sobre from "@/views/Sobre";
 import JsonLd from "@/components/JsonLd";
+import Sobre from "@/views/Sobre";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/schema";
 
-export const metadata = pageMetadata({
-  title: "Sobre a BauerLab: Resolvemos. Estruturamos. Ativamos.",
-  description:
-    "A BauerLab é uma empresa criativa e tecnológica que une estratégia, design, tecnologia, audiovisual e experiência física para estruturar marcas e negócios.",
-  path: "/sobre",
-});
+const description = "Fundada por João Victor Bauer em Belo Horizonte, a BauerLab atende clientes e opera marcas e produtos digitais próprios.";
 
-const breadcrumb = breadcrumbJsonLd([
-  { name: "Início", path: "/" },
-  { name: "Sobre", path: "/sobre" },
-]);
+export const metadata = pageMetadata({ title: "Sobre a BauerLab, agência digital de Belo Horizonte", description, path: "/sobre" });
 
 export default function Page() {
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Sobre", path: "/sobre" }])} />
       <Sobre />
     </>
   );

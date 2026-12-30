@@ -1,41 +1,33 @@
-"use client";
-
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import Link from "next/link";
 
 interface PageHeroProps {
+  /** Nome curto da página, usado na trilha de navegação. */
   tag?: string;
+  /** Nível intermediário da trilha. */
+  pai?: { nome: string; href: string };
   title: ReactNode;
-  description: string;
+  description: ReactNode;
   children?: ReactNode;
 }
 
-const PageHero = ({ tag, title, description, children }: PageHeroProps) => {
-  return (
-    <section className="pt-20 pb-6 md:pt-40 md:pb-24">
-      <div className="container mx-auto px-4 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl"
-        >
-          {tag && (
-            <span className="inline-flex items-center gap-2 text-xs font-heading font-semibold tracking-widest uppercase text-foreground mb-4">
-              <span className="w-2 h-2 rounded-full bg-lime" /> {tag}
-            </span>
-          )}
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
-            {title}
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-            {description}
-          </p>
-          {children}
-        </motion.div>
-      </div>
-    </section>
-  );
-};
+const PageHero = ({ tag, pai, title, description, children }: PageHeroProps) => (
+  <section className="pb-10 pt-28 md:pb-16 md:pt-40">
+    <div className="container px-5 md:px-8">
+      {tag && (
+        <nav aria-label="Trilha" className="mb-6 md:mb-8">
+          <ol className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+            <li><Link href="/" className="hover:text-foreground">Início</Link></li>
+            {pai && <li className="before:mr-2 before:content-['/']"><Link href={pai.href} className="hover:text-foreground">{pai.nome}</Link></li>}
+            <li aria-current="page" className="text-foreground before:mr-2 before:text-muted-foreground before:content-['/']">{tag}</li>
+          </ol>
+        </nav>
+      )}
+      <h1 className="titulo-1 max-w-[17ch]">{title}</h1>
+      <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted-foreground md:text-xl">{description}</p>
+      {children}
+    </div>
+  </section>
+);
 
 export default PageHero;

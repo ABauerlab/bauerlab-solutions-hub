@@ -1,0 +1,39 @@
+name: Vitrine de projetos
+
+# Fotografa os sites do portfólio e publica as imagens na branch "vitrine".
+# O bauerlab.com.br lê essa branch no navegador, então não precisa de novo upload na Hostinger.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["src/data/portfolio.json", "scripts/**", ".github/workflows/vitrine.yml"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: vitrine
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/publicar-vitrine.sh
+      # O GitHub desliga agendamentos após 60 dias sem movimento. Isto renova o prazo.
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/vitrine.yml/enable"
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}

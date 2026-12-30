@@ -1,25 +1,16 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 interface SectionProps {
   children: ReactNode;
   className?: string;
+  id?: string;
 }
 
-const Section = ({ children, className = "" }: SectionProps) => {
-  return (
-    <motion.section
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true, margin: "-50px" }}
-      className={`py-8 md:py-24 ${className}`}
-    >
-      <div className="container mx-auto px-4 md:px-8">{children}</div>
-    </motion.section>
-  );
-};
+const Section = ({ children, className, id }: SectionProps) => (
+  <section id={id} className={cn("py-14 md:py-24", className)}>
+    <div className="container px-5 md:px-8">{children}</div>
+  </section>
+);
 
 export default Section;

@@ -1,115 +1,64 @@
-"use client";
-
-import Layout from "@/components/Layout";
-import PageHero from "@/components/PageHero";
+import { ArrowUpRight, Check } from "lucide-react";
+import Captura, { LinkDoSite } from "@/components/Captura";
 import Section from "@/components/Section";
-import ServiceDetailList from "@/components/ServiceDetailList";
-import CTASection from "@/components/CTASection";
-import PricingSection from "@/components/PricingSection";
-import TechnicalSpecs from "@/components/TechnicalSpecs";
-import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
-import audiovisualImg from "@/assets/audiovisual.webp";
+import VideoYoutube from "@/components/VideoYoutube";
+import { getWhatsAppUrl } from "@/lib/contact";
+import { cn } from "@/lib/utils";
 
-const items = [
-  { title: "Fotografia profissional", description: "Imagens que comunicam a essência da sua marca com qualidade e intenção. Fotografia de produtos, ambientes, equipe e eventos, com direção de arte e pós-produção profissional." },
-  { title: "Vídeos institucionais", description: "Apresente sua empresa com autoridade. Vídeos que contam a história da sua marca, mostram sua estrutura e transmitem confiança para clientes e parceiros." },
-  { title: "Conteúdo para redes sociais", description: "Criação visual e audiovisual estratégica para alimentar seus canais com consistência. Reels, stories, fotos, carrosséis, tudo alinhado ao posicionamento da marca." },
-  { title: "Captação de eventos", description: "Registro profissional de eventos corporativos, lançamentos, inaugurações e ativações. Fotos e vídeos que documentam e valorizam cada momento." },
-  { title: "Vídeos promocionais", description: "Conteúdo com foco em conversão para campanhas e lançamentos. Vídeos curtos, diretos e impactantes que geram resultado, para anúncios, redes sociais e apresentações comerciais." },
-  { title: "Drone e captação aérea", description: "Imagens aéreas que mostram a dimensão do seu negócio. Ideal para empresas com sede física, eventos de grande porte e projetos arquitetônicos." },
+const pacotes = [
+  { nome: "Presença Essencial", preco: "950", ritmo: "Para 2 publicações por semana.", itens: ["Até 2 horas de captação", "5 fotos profissionais", "4 vídeos curtos de até 45 segundos", "4 artes para Instagram", "Edição objetiva, pronta para feed e reels"] },
+  { nome: "Conteúdo que Vende", preco: "1.690", ritmo: "Para 3 publicações por semana.", destaque: true, itens: ["Até 4 horas de captação", "10 fotos profissionais", "6 vídeos curtos de até 60 segundos", "6 artes para Instagram", "Roteiro dos vídeos", "Legenda dos conteúdos", "Edição dinâmica"] },
+  { nome: "Presença Premium", preco: "2.790", ritmo: "Para 4 publicações por semana.", itens: ["Até 8 horas de captação", "20 fotos profissionais", "10 vídeos curtos de até 1min30", "6 artes para Instagram", "Roteiro dos vídeos", "Edição avançada com motion", "Postagem pela nossa equipe", "Calendário do mês e prioridade na entrega"] },
 ];
 
-const Audiovisual = () => {
-  return (
-    <Layout>
-      <PageHero
-        tag="Audiovisual"
-        title="Audiovisual estratégico. Cada imagem tem um propósito."
-        description="Não fazemos vídeos e fotos por estética. Cada captação, cada edição, cada frame é pensado para comunicar com impacto e gerar resultado para a sua marca."
-      />
+const equipamento = [
+  { titulo: "Câmera e lentes", itens: "Sony A6700, Viltrox 85mm, Tamron 11 a 20mm, captação em S-Log3" },
+  { titulo: "Áudio", itens: "Hollyland Lark M2, dois canais independentes com redução de ruído" },
+  { titulo: "Luz", itens: "Sokani X100 RGB, softbox, bastão LED e flash Godox V850 III" },
+  { titulo: "Edição", itens: "Premiere, DaVinci Resolve, After Effects, Photoshop e Lightroom" },
+];
 
-      <section className="pb-8 md:pb-20">
-        <div className="container mx-auto px-4 md:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="rounded-lg overflow-hidden"
-          >
-            <img src={audiovisualImg.src} alt="Produção audiovisual profissional" className="w-full h-[220px] md:h-[500px] object-cover" loading="lazy" />
-          </motion.div>
-        </div>
-      </section>
+export const AudiovisualAbertura = () => (
+  <div className="container px-5 md:px-8">
+    <VideoYoutube id="ktxhpmlbPvo" titulo="Produção audiovisual BauerLab" />
+  </div>
+);
 
-      <Section>
-        <div className="mb-6 md:mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">O que entregamos</h2>
-          <p className="text-muted-foreground max-w-2xl leading-relaxed">
-            Nosso audiovisual não é genérico. É planejado com base no posicionamento da marca e nos objetivos de comunicação do negócio.
-          </p>
-        </div>
-        <ServiceDetailList items={items} highlightFirst />
-      </Section>
-
-      {/* Seção de Parceria com o Estúdio Mambaia */}
-      <Section className="border-t border-border">
-        <div className="max-w-3xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-3 block">Estúdio Parceiro</span>
-            <h2 className="text-2xl md:text-4xl font-bold mb-4 md:mb-6">Produzido em parceria com a Mambaia.</h2>
-            <p className="text-muted-foreground leading-relaxed mb-5 md:mb-8">
-              Nossa produção audiovisual é realizada em parceria com a <strong>Mambaia</strong>, estúdio fotográfico e de coworking criativo
-              na Praça Sete, em Belo Horizonte, marca do grupo BauerLab. Estrutura completa de estúdio, equipamento e equipe
-              para garantir um padrão técnico e estético de nível internacional.
-            </p>
-            <a
-              href="https://mambaiabh.com.br"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-lime text-lime-foreground px-6 md:px-8 py-3 md:py-4 rounded-full font-heading font-extrabold text-sm md:text-base hover:scale-105 transition-all"
-            >
-              Conhecer a Mambaia <ExternalLink size={18} />
+export const AudiovisualDetalhes = () => (
+  <>
+    <Section className="tinta" id="pacotes">
+      <h2 className="titulo-2">Pacotes mensais</h2>
+      <p className="texto mt-5 max-w-[60ch]">Preço fechado, com captação, edição e artes. Entrega em até 7 dias úteis depois da gravação.</p>
+      <div className="mt-10 grid gap-5 md:mt-14 lg:grid-cols-3">
+        {pacotes.map((p) => (
+          <article key={p.nome} className={cn("flex flex-col rounded-xl p-6 md:p-8", p.destaque ? "violeta" : "bg-card")}>
+            <h3 className="titulo-3">{p.nome}</h3>
+            <p className="mt-1 text-muted-foreground">{p.ritmo}</p>
+            <p className="mt-6"><span className="titulo text-5xl tabular-nums">R$ {p.preco}</span> <span className="text-muted-foreground">por mês</span></p>
+            <ul className="mb-8 mt-6 space-y-3">
+              {p.itens.map((i) => <li key={i} className="flex gap-3 leading-snug"><Check size={18} aria-hidden className="mt-0.5 shrink-0 text-primary" />{i}</li>)}
+            </ul>
+            <a href={getWhatsAppUrl(`Olá, tenho interesse no pacote ${p.nome} de audiovisual.`)} target="_blank" rel="noopener noreferrer" className={cn("mt-auto", p.destaque ? "botao bg-white text-[hsl(256_87%_46%)] hover:bg-white/90" : "botao-linha")}>
+              Quero este pacote
             </a>
-          </motion.div>
+          </article>
+        ))}
+      </div>
+    </Section>
+
+    <Section>
+      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="captura aspect-[16/10]"><Captura slug="mambaia" alt="Site do estúdio Mambaia" className="h-full object-cover object-top" /></div>
+        <div>
+          <h2 className="titulo-2">Gravado na Mambaia, na Praça Sete.</h2>
+          <p className="texto mt-5 max-w-[52ch]">O estúdio e coworking criativo do grupo BauerLab fica no Centro de Belo Horizonte. É lá que a maior parte das produções acontece, e você também pode alugar o espaço.</p>
+          <LinkDoSite slug="mambaia" dominio="mambaiabh.com.br" className="link mt-6">Conhecer a Mambaia <ArrowUpRight size={18} aria-hidden /></LinkDoSite>
         </div>
-      </Section>
-
-      {/* Seção de Preços */}
-      <Section className="border-t border-border bg-primary/5">
-        <div className="mb-6 md:mb-12 text-center">
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-3 block">Investimento</span>
-          <h2 className="text-2xl md:text-5xl font-bold mb-3 md:mb-4">Pacotes de Produção</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Estrutura completa de conteúdo para sua marca manter consistência e autoridade no digital.
-          </p>
-        </div>
-        <PricingSection />
-      </Section>
-
-      {/* Seção Técnica */}
-      <Section className="border-t border-border">
-        <div className="mb-6 md:mb-12">
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-3 block">Infraestrutura Técnica</span>
-          <h2 className="text-2xl md:text-4xl font-bold mb-3 md:mb-4">Equipamento e Processo</h2>
-          <p className="text-muted-foreground max-w-2xl">
-            Utilizamos o que há de mais moderno em tecnologia de imagem e som para garantir que sua marca seja vista com a máxima qualidade possível.
-          </p>
-        </div>
-        <TechnicalSpecs />
-      </Section>
-
-      <CTASection
-        title="Sua marca precisa de conteúdo visual profissional?"
-        description="Converse com a BauerLab. Planejamos e executamos toda a produção audiovisual que sua marca precisa, com estratégia e qualidade."
-      />
-    </Layout>
-  );
-};
-
-export default Audiovisual;
+      </div>
+      <h2 className="titulo-3 mt-16 md:mt-24">Com o que gravamos</h2>
+      <dl className="mt-6 grid gap-x-8 gap-y-8 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-4">
+        {equipamento.map((e) => <div key={e.titulo}><dt className="font-semibold">{e.titulo}</dt><dd className="mt-2 leading-relaxed text-muted-foreground">{e.itens}</dd></div>)}
+      </dl>
+    </Section>
+  </>
+);

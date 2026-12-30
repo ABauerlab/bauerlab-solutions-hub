@@ -1,153 +1,75 @@
-"use client";
-
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import CTASection from "@/components/CTASection";
 import Layout from "@/components/Layout";
 import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
-import CTASection from "@/components/CTASection";
-import { motion } from "framer-motion";
-import aboutImg from "@/assets/about.webp";
+import VideoYoutube from "@/components/VideoYoutube";
+import { projetos } from "@/lib/portfolio";
 
-const values = [
-  { title: "Resolver", description: "Nosso trabalho começa no problema. Antes de criar qualquer coisa, entendemos o que precisa ser resolvido. Diagnóstico vem antes de execução." },
-  { title: "Estruturar", description: "Organização é a base de tudo que fazemos. Marca, comunicação, processo, entrega, tudo tem sistema, cronograma e padrão de qualidade." },
-  { title: "Ativar", description: "Tiramos do papel e colocamos no mundo. No digital, no físico e na experiência. Marca que fica na gaveta não gera resultado." },
-  { title: "Evoluir", description: "Cada projeto é uma versão, não um produto final. Marcas evoluem, mercados mudam, e nós acompanhamos essa evolução com método." },
+const valores = [
+  { titulo: "Resolver", texto: "O trabalho começa no problema. Antes de criar, entendemos o que precisa mudar no negócio." },
+  { titulo: "Estruturar", texto: "Marca, comunicação e entrega com sistema, cronograma e padrão de qualidade." },
+  { titulo: "Ativar", texto: "Projeto na gaveta não gera resultado. Colocamos no ar, na rua e na mão do cliente." },
+  { titulo: "Evoluir", texto: "Cada entrega é uma versão. O mercado muda e a gente ajusta junto." },
 ];
 
-const principles = [
-  "Escutamos antes de propor. Analisamos antes de criar.",
-  "Definimos escopo, prazo e entrega antes de começar qualquer projeto.",
+const principios = [
+  "Escutamos antes de propor e analisamos antes de criar.",
+  "Escopo, prazo e valor são definidos antes de começar.",
   "Não prometemos o que não podemos entregar.",
-  "Tratamos cada marca como se fosse a nossa.",
-  "Comunicação clara e profissional durante todo o processo.",
-  "Entregamos com qualidade e acompanhamos o resultado.",
+  "A comunicação é clara do primeiro contato à entrega.",
+  "Depois de entregar, continuamos acompanhando.",
 ];
 
-const Sobre = () => {
-  return (
-    <Layout>
-      <PageHero
-        tag="Sobre"
-        title="Infraestrutura de marca. Não é agenciazinha de post."
-        description="A BauerLab une estratégia, tecnologia, audiovisual e experiência física num único ecossistema, fundada por João Victor Bauer para estruturar marcas e negócios que precisam operar como empresa de verdade, não como projeto pontual."
-      />
+const Sobre = () => (
+  <Layout>
+    <PageHero
+      tag="Sobre"
+      title="Uma equipe que constrói para os clientes e para si mesma."
+      description={`A BauerLab foi fundada por João Victor Bauer em Belo Horizonte. Hoje são ${projetos.length} projetos no ar, entre clientes, marcas do grupo e produtos próprios.`}
+    />
+    <div className="container px-5 md:px-8">
+      <VideoYoutube id="ktxhpmlbPvo" titulo="Produção audiovisual BauerLab" />
+    </div>
 
-      <section className="pb-8 md:pb-20">
-        <div className="container mx-auto px-4 md:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="rounded-lg overflow-hidden"
-          >
-            <img src={aboutImg.src} alt="Equipe BauerLab" className="w-full h-[220px] md:h-[500px] object-cover" loading="lazy" />
-          </motion.div>
-        </div>
-      </section>
-
-      <Section>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16">
-          <div>
-            <h2 className="text-2xl md:text-3xl font-bold mb-6">Nossa visão</h2>
-            <div className="space-y-4 text-muted-foreground leading-relaxed">
-              <p>
-                Marca forte não nasce de improviso, nasce de método. Cada decisão criativa na BauerLab passa
-                por uma lógica de negócio, estética sem estratégia é decoração, não comunicação, e decoração
-                não vende.
-              </p>
-              <p>
-                Não vendemos pacote fechado de agência genérica. Operamos como um único ecossistema:
-                estratégia, tecnologia, audiovisual e presença física sob o mesmo teto, porque fragmentar
-                a marca entre fornecedores diferentes é a forma mais rápida de perder coerência.
-              </p>
-              <p>
-                O grupo BauerLab não fala só em teoria: construímos e operamos marcas próprias (Vista Kodara,
-                Asari, Mambaia) usando exatamente o mesmo método que aplicamos para clientes. Prova de domínio
-                técnico, não promessa de slide.
-              </p>
-            </div>
-          </div>
-          <div>
-            <h2 className="text-2xl md:text-3xl font-bold mb-6">Como trabalhamos</h2>
-            <div className="space-y-4 text-muted-foreground leading-relaxed">
-              <p>
-                Cada projeto começa com escuta. Entendemos o negócio, o mercado, o público e o objetivo 
-                antes de propor qualquer solução. Não criamos por impulso. Criamos com informação.
-              </p>
-              <p>
-                A partir disso, montamos um plano claro com escopo, prazos e entregas definidas. 
-                Você sabe exatamente o que vai receber, quando vai receber e quanto vai investir. 
-                Sem surpresas, sem mudanças de última hora.
-              </p>
-              <p>
-                Entregamos com qualidade e acompanhamos o resultado. Porque marca não é projeto pontual. 
-                É construção contínua. E nós estamos aqui para cada etapa dessa construção.
-              </p>
-            </div>
+    <Section>
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <h2 className="titulo-2">Por que juntar tudo</h2>
+          <div className="texto mt-6 max-w-[58ch] space-y-4">
+            <p>Quando site, anúncio, marca e vídeo saem de fornecedores diferentes, cada um resolve a própria parte e ninguém olha o conjunto. A empresa vira a ponte entre eles.</p>
+            <p>Aqui estratégia, tecnologia, audiovisual e material físico ficam sob o mesmo teto. A decisão tomada em uma área chega pronta nas outras.</p>
           </div>
         </div>
-      </Section>
-
-      <Section className="border-t border-border">
-        <div className="mb-8 md:mb-12">
-          <span className="text-xs font-heading font-semibold tracking-widest uppercase text-primary mb-3 block">
-            Nossos valores
-          </span>
-          <h2 className="text-2xl md:text-4xl font-bold">O que nos move</h2>
-        </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
-          {values.map((value, index) => (
-            <motion.div
-              key={value.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.12 }}
-              viewport={{ once: true }}
-              className="p-4 md:p-6 border border-border rounded-lg hover:border-primary/30 transition-colors"
-            >
-              <h3 className="font-heading font-bold text-primary text-lg md:text-xl mb-2 md:mb-3">{value.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{value.description}</p>
-            </motion.div>
-          ))}
-        </div>
-      </Section>
-
-      <Section className="border-t border-border">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16">
-          <div>
-            <span className="text-xs font-heading font-semibold tracking-widest uppercase text-primary mb-3 block">
-              Princípios
-            </span>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">Como tratamos cada projeto.</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              Não importa o tamanho do projeto. Nossos princípios são os mesmos, 
-              porque é assim que se constrói reputação e confiança.
-            </p>
+        <div>
+          <h2 className="titulo-2">Por que ter marcas próprias</h2>
+          <div className="texto mt-6 max-w-[58ch] space-y-4">
+            <p>Operamos a Vista Kodara, a Asari e a Mambaia com o mesmo método que aplicamos para clientes. O que erra custa do nosso bolso, e o que funciona vira padrão.</p>
+            <p>Isso muda a conversa: a recomendação que você recebe já passou por uma operação real.</p>
           </div>
-          <div className="space-y-3">
-            {principles.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                viewport={{ once: true }}
-                className="flex gap-3 items-start p-4 border border-border rounded-lg"
-              >
-                <div className="shrink-0 w-2 h-2 rounded-full bg-primary mt-1.5" />
-                <p className="text-sm text-foreground/80 leading-relaxed">{item}</p>
-              </motion.div>
-            ))}
-          </div>
+          <Link href="/empresas-do-grupo" className="link mt-6">Conhecer as empresas do grupo <ArrowRight size={18} aria-hidden /></Link>
         </div>
-      </Section>
+      </div>
+    </Section>
 
-      <CTASection
-        title="Quer conhecer a BauerLab de perto?"
-        description="Converse com a gente. Entendemos seu negócio e mostramos como podemos ajudar, sem compromisso."
-      />
-    </Layout>
-  );
-};
+    <Section className="tinta">
+      <h2 className="titulo-2">O que nos move.</h2>
+      <dl className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
+        {valores.map((v) => <div key={v.titulo}><dt className="titulo text-3xl text-primary">{v.titulo}</dt><dd className="mt-3 leading-relaxed text-muted-foreground">{v.texto}</dd></div>)}
+      </dl>
+    </Section>
+
+    <Section>
+      <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <h2 className="titulo-2">O combinado com cada cliente.</h2>
+        <ul className="border-t border-border">
+          {principios.map((p) => <li key={p} className="border-b border-border py-5 text-lg leading-relaxed md:text-xl">{p}</li>)}
+        </ul>
+      </div>
+    </Section>
+    <CTASection title="Quer conhecer a BauerLab de perto?" description="Estamos no Centro de Belo Horizonte, a poucos passos da Praça Sete. Marque uma conversa." />
+  </Layout>
+);
 
 export default Sobre;

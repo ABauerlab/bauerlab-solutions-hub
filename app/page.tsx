@@ -2,10 +2,10 @@ import IndexPage from "@/views/Index";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "BauerLab: Estruturamos marcas para o próximo nível",
-  description:
-    "Estratégia, tecnologia e audiovisual integrados em um ecossistema único para sua empresa escalar com autoridade e design de elite.",
+  title: "BauerLab: criação de sites, sistemas e tráfego pago em BH",
+  description: "Agência digital de Belo Horizonte. Sites, lojas virtuais, sistemas, tráfego pago, marca e audiovisual com a mesma equipe. Veja os projetos no ar.",
   path: "/",
+  tituloExato: true,
 });
 
 export default function Page() {

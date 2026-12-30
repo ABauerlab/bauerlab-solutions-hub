@@ -1,0 +1,348 @@
+[
+  {
+    "slug": "sua-grafica-bh",
+    "nome": "Sua Gráfica BH",
+    "dominio": "suagraficabh.com.br",
+    "categoria": "loja",
+    "destaque": 1,
+    "local": "Belo Horizonte",
+    "resumo": "Gráfica online com catálogo, cálculo de frete por CEP e pagamento no próprio site.",
+    "contexto": "Uma gráfica rápida no Centro de BH precisa vender para quem procura preço agora, e não para quem aceita esperar um orçamento. O site foi montado como loja: o cliente escolhe o produto, envia o pedido e paga sem depender de atendimento.",
+    "entregas": [
+      "Loja virtual com catálogo por tipo de impresso",
+      "Frete calculado pelo CEP e retirada agendada na Praça Sete",
+      "Pagamento por Pix e cartão via Mercado Pago",
+      "CRM próprio para atendimento, pedidos e vendas"
+    ],
+    "grupo": true
+  },
+  {
+    "slug": "teggly",
+    "nome": "Teggly",
+    "dominio": "teggly.com.br",
+    "categoria": "produto",
+    "destaque": 2,
+    "local": "Brasil",
+    "resumo": "Sistema que recebe, confirma e lembra reservas de restaurante pelo WhatsApp.",
+    "contexto": "Reserva de restaurante chega por WhatsApp, Instagram, telefone e caderno. O Teggly junta tudo em uma agenda só: o cliente pede pelo WhatsApp ou por um link, recebe a confirmação e o lembrete, e a equipe entra apenas quando precisa.",
+    "entregas": [
+      "Assistente de reservas no WhatsApp",
+      "Agenda, histórico de clientes e relatórios",
+      "Planos por assinatura, com opção gratuita",
+      "Marca, site e produto construídos na BauerLab"
+    ]
+  },
+  {
+    "slug": "sualojalab",
+    "nome": "SualojaLab",
+    "dominio": "sualoja.bauerlab.com.br",
+    "categoria": "produto",
+    "destaque": 3,
+    "local": "Brasil",
+    "resumo": "Gestão para lojas e brechós: estoque, vendas, caixa e consignados no celular.",
+    "contexto": "Loja pequena controla estoque em planilha e consignado em caderno. O SualojaLab troca os dois por um PDV que funciona no celular e faz o acerto com consignantes de forma automática.",
+    "entregas": [
+      "Produtos, estoque, vendas e fechamento de caixa",
+      "Acerto automático com consignantes",
+      "Financeiro e relatórios por vendedor",
+      "Assinatura mensal com 7 dias grátis"
+    ]
+  },
+  {
+    "slug": "vista-kodara",
+    "nome": "Vista Kodara",
+    "dominio": "vistakodara.com.br",
+    "categoria": "loja",
+    "destaque": 4,
+    "local": "Belo Horizonte",
+    "grupo": true,
+    "resumo": "Streetwear com loja virtual, varejo, atacado e linha de private label.",
+    "contexto": "A Kodara é marca do grupo BauerLab. É na operação dela que aplicamos primeiro o que depois levamos para o cliente: loja, criativo, campanha e atendimento.",
+    "entregas": [
+      "Loja virtual com varejo e atacado",
+      "Quiz de qualificação para private label",
+      "Campanhas de anúncio com relatório recorrente",
+      "Criação de estampas e conteúdo"
+    ],
+    "resultados": "kodara"
+  },
+  {
+    "slug": "fluxo-dos-mercados",
+    "nome": "Fluxo dos Mercados",
+    "dominio": "fluxodosmercados.com.br",
+    "categoria": "sistema",
+    "destaque": 5,
+    "local": "Brasil",
+    "resumo": "Painel em tempo real com volume e fluxo de bolsas, moedas e criptoativos.",
+    "contexto": "Quem opera no mercado decide melhor olhando dado do que opinião de grupo. O painel lê volume e fluxo dos principais mercados, compara com o padrão histórico e mostra em que fase cada ativo está.",
+    "entregas": [
+      "Dashboard em tempo real, sem cadastro",
+      "Monitoramento de Ibovespa, S&P 500, Nasdaq, Nikkei, moedas e cripto",
+      "Classificação automática por volume e Z-Score",
+      "Página de apresentação do produto"
+    ]
+  },
+  {
+    "slug": "mister-barbosa",
+    "nome": "Mister Barbosa",
+    "dominio": "misterbarbosa.com.br",
+    "categoria": "site",
+    "destaque": 6,
+    "local": "Belo Horizonte",
+    "resumo": "Página de assinatura para um clube de corte e barba com duas unidades.",
+    "contexto": "Barbearia que vive de agenda cheia ganha mais com cliente recorrente. A página foi desenhada para uma decisão só: escolher o plano, escolher a unidade e assinar pelo WhatsApp.",
+    "entregas": [
+      "Página de vendas do clube de assinatura",
+      "Escolha de plano por unidade, Jaraguá ou Pampulha",
+      "Vídeo com transcrição acessível",
+      "Atendimento direto no WhatsApp da unidade"
+    ],
+    "rolar": {
+      "desktop": 1130,
+      "mobile": 900
+    }
+  },
+  {
+    "slug": "parapente-arraial",
+    "nome": "Parapente Arraial d'Ajuda",
+    "dominio": "parapentearraialdajuda.com.br",
+    "categoria": "site",
+    "destaque": 7,
+    "local": "Arraial d'Ajuda, BA",
+    "resumo": "Site de voo duplo que responde as dúvidas do turista antes do agendamento.",
+    "contexto": "Quem compra um voo de parapente quer saber quem é o piloto, como funciona e se é seguro. O site responde nessa ordem e só então leva para o agendamento.",
+    "entregas": [
+      "Site com preço, etapas do voo e segurança",
+      "Apresentação do piloto e galeria de vídeos",
+      "Perguntas frequentes e localização",
+      "Agendamento pelo WhatsApp"
+    ]
+  },
+  {
+    "slug": "lucena-parquet",
+    "nome": "Lucena Parquet y Tarima",
+    "dominio": "lucenaparquetarima.com",
+    "categoria": "site",
+    "destaque": 8,
+    "local": "Madri, Espanha",
+    "resumo": "Site em espanhol para uma empresa de pisos de madeira em Madri.",
+    "contexto": "Instalação de piso é serviço caro e feito dentro de casa, então a confiança vem antes do preço. O site mostra obra pronta, explica cada serviço e encurta o caminho até o pedido de orçamento.",
+    "entregas": [
+      "Site institucional em espanhol",
+      "Galeria de obras em Madri",
+      "Páginas de serviço para instalação, reparo e restauração",
+      "Orçamento pelo WhatsApp"
+    ]
+  },
+  {
+    "slug": "bruna-vitebro",
+    "nome": "Bruna Marques Vitebro",
+    "dominio": "brunavitebro.com.br",
+    "categoria": "site",
+    "destaque": 9,
+    "local": "Belo Horizonte",
+    "resumo": "Site de advogada criminalista, sóbrio e dentro das regras da OAB.",
+    "contexto": "Quem procura uma criminalista está em um dia ruim. O texto é direto, explica o que fazer em cada situação e respeita os limites que a OAB impõe à publicidade na advocacia.",
+    "entregas": [
+      "Site institucional com áreas de atuação",
+      "Seção de presença na imprensa",
+      "Perguntas frequentes para momentos de urgência",
+      "Texto adequado às regras da OAB"
+    ]
+  },
+  {
+    "slug": "mambaia",
+    "nome": "Mambaia Estúdio",
+    "dominio": "mambaiabh.com.br",
+    "categoria": "sistema",
+    "destaque": 10,
+    "local": "Belo Horizonte",
+    "grupo": true,
+    "resumo": "Estúdio fotográfico com reserva de horário e sinal por Pix no próprio site.",
+    "contexto": "Alugar um estúdio por hora costuma virar uma longa troca de mensagens. No site da Mambaia o preço está aberto, a agenda mostra os horários livres e a data fica garantida com o sinal por Pix.",
+    "entregas": [
+      "Reserva online com horários livres",
+      "Sinal de 50% por Pix",
+      "Tabela de preços por tempo de uso",
+      "Campanha de tráfego para a página do estúdio"
+    ],
+    "resultados": "mambaia"
+  },
+  {
+    "slug": "mindra-performance",
+    "nome": "Mindra Performance",
+    "dominio": "mindraperformance.com.br",
+    "categoria": "site",
+    "destaque": 11,
+    "local": "Atendimento online",
+    "resumo": "Psicologia do esporte com ebook gratuito como porta de entrada.",
+    "contexto": "Treinamento mental para atletas é um serviço que precisa ser explicado antes de ser vendido. Um ebook gratuito faz esse papel e abre caminho para o atendimento e o curso.",
+    "entregas": [
+      "Site com serviços, curso e ebook",
+      "Página de captação do ebook",
+      "Campanhas de anúncio no Brasil",
+      "Relatório recorrente de desempenho"
+    ],
+    "resultados": "mindra"
+  },
+  {
+    "slug": "obras-andrade-mendes",
+    "nome": "Catálogo de Obras Andrade & Mendes Jr.",
+    "dominio": "obras.jbnempreendimentos.com.br",
+    "categoria": "sistema",
+    "destaque": 12,
+    "local": "Belo Horizonte",
+    "resumo": "Catálogo pesquisável com o histórico de obras de uma construtora.",
+    "contexto": "Décadas de obra não cabem em um PDF. O catálogo organiza o acervo da construtora por tipo e localização, com busca, para ser usado em proposta e concorrência.",
+    "entregas": [
+      "Busca por nome e local",
+      "Filtro por tipo de obra",
+      "Ficha individual de cada projeto",
+      "Lista de clientes atendidos"
+    ]
+  },
+  {
+    "slug": "astroweb-atlas",
+    "nome": "AstroWeb Atlas",
+    "dominio": "astrowebatlas.com.br",
+    "categoria": "produto",
+    "local": "Brasil",
+    "resumo": "Aplicativo web que calcula sol, lua e alinhamentos para a sua posição.",
+    "contexto": "Fotógrafos e observadores precisam saber onde e quando o sol e a lua vão estar. O Atlas calcula isso para a coordenada exata de quem abre o site e funciona instalado no celular.",
+    "entregas": [
+      "Cálculo por geolocalização",
+      "Nascer, pôr e fase da lua em tempo real",
+      "Bússola de azimute",
+      "Aplicativo instalável no celular"
+    ]
+  },
+  {
+    "slug": "espacio-elizete-tavares",
+    "nome": "Espacio Elizete Tavares",
+    "dominio": "espacioelizetetavares.com",
+    "categoria": "site",
+    "local": "Madri, Espanha",
+    "resumo": "Cursos de massagem e tratamentos, com dois caminhos claros logo na entrada.",
+    "contexto": "O mesmo espaço atende quem quer aprender e quem quer ser atendido. O site separa os dois públicos já na primeira dobra e leva cada um para a sua página.",
+    "entregas": [
+      "Site em espanhol para cursos e tratamentos",
+      "Página para cada método ensinado",
+      "Reserva da primeira sessão",
+      "Edição de vídeos para as redes"
+    ]
+  },
+  {
+    "slug": "asari",
+    "nome": "Asari",
+    "dominio": "asari.com.br",
+    "categoria": "loja",
+    "local": "Belo Horizonte",
+    "grupo": true,
+    "resumo": "Loja de peças artesanais em crochê e miçanga, com painel próprio de gestão.",
+    "contexto": "Marca do grupo BauerLab. Peça feita à mão pede controle diferente de estoque comum, por isso a operação usa um painel construído para ela.",
+    "entregas": [
+      "Loja virtual",
+      "Catálogo por tipo de peça",
+      "Painel interno de gestão da marca"
+    ]
+  },
+  {
+    "slug": "contalab-digital",
+    "nome": "ContaLab Digital",
+    "dominio": "contalabdigital.com.br",
+    "categoria": "site",
+    "local": "Brasil",
+    "resumo": "Contabilidade digital com uma página de conversão para cada serviço.",
+    "contexto": "Quem busca regularizar o MEI não quer ler sobre imposto de renda. Em vez de um site só, a ContaLab tem um endereço para cada necessidade, cada um com o seu texto e o seu chamado.",
+    "entregas": [
+      "Site principal",
+      "Seis páginas de conversão em subdomínios",
+      "Textos por perfil de cliente",
+      "Atendimento pelo WhatsApp"
+    ]
+  },
+  {
+    "slug": "ophtalmed",
+    "nome": "Ophtalmed",
+    "dominio": "ophtalmed2.com.br",
+    "categoria": "site",
+    "local": "Brasil",
+    "resumo": "Catálogo de colírios, medicamentos e materiais para clínicas e hospitais.",
+    "contexto": "Distribuidora que atende clínicas e hospitais precisa ser encontrada pelo produto. O site organiza a linha por categoria e transforma a consulta em pedido de orçamento.",
+    "entregas": [
+      "Catálogo por categoria",
+      "Pedido de orçamento",
+      "Atendimento pelo WhatsApp"
+    ]
+  },
+  {
+    "slug": "dei-solucoes",
+    "nome": "D&I Soluções",
+    "dominio": "deisolucoes.com.br",
+    "categoria": "site",
+    "local": "Minas Gerais",
+    "resumo": "Insumos oftalmológicos com orçamento direto em cada produto.",
+    "contexto": "O comprador hospitalar já chega sabendo o item que precisa. Cada produto tem descrição técnica curta e botão de orçamento próprio.",
+    "entregas": [
+      "Vitrine de produtos",
+      "Orçamento por item",
+      "Páginas institucionais"
+    ]
+  },
+  {
+    "slug": "car-dreams",
+    "nome": "Car Dreams Pampulha",
+    "dominio": "cardreamspampulha.com.br",
+    "categoria": "site",
+    "local": "Belo Horizonte",
+    "resumo": "Estética automotiva com preços abertos e agendamento pelo site.",
+    "contexto": "Proteção de pintura e polimento têm nomes que o cliente não conhece. O site explica cada serviço, mostra o preço e leva para o agendamento.",
+    "entregas": [
+      "Site com serviços e preços",
+      "Agendamento de horário",
+      "Página de carreiras"
+    ]
+  },
+  {
+    "slug": "jbn-empreendimentos",
+    "nome": "Andrade & Mendes Jr.",
+    "dominio": "jbnempreendimentos.com.br",
+    "categoria": "site",
+    "local": "Belo Horizonte",
+    "resumo": "Site institucional de construtora com trinta anos de obra.",
+    "contexto": "Construtora vende histórico. O site apresenta a empresa, publica conteúdo e leva ao catálogo completo de obras.",
+    "entregas": [
+      "Site institucional",
+      "Blog",
+      "Integração com o catálogo de obras"
+    ]
+  },
+  {
+    "slug": "jbn-consultoria",
+    "nome": "JBN Consultoria",
+    "dominio": "jbnconsultoria.com.br",
+    "categoria": "site",
+    "local": "Belo Horizonte",
+    "resumo": "Presença digital de uma consultoria de engenharia, direito e gestão.",
+    "contexto": "Consultoria técnica contratada por empresas e órgãos públicos. O site apresenta missão, valores e áreas de atuação com linguagem institucional.",
+    "entregas": [
+      "Site institucional",
+      "Blog",
+      "Contato direto pelo site"
+    ]
+  },
+  {
+    "slug": "gfprod",
+    "nome": "GFProd",
+    "dominio": "gfprod.me",
+    "categoria": "site",
+    "local": "Belo Horizonte",
+    "resumo": "Portfólio de videomaker com clipes por categoria e venda de cursos.",
+    "contexto": "Gabriel Félix dirige clipes, comerciais e eventos. A página organiza os vídeos por categoria e usa o próprio portfólio para apresentar os cursos.",
+    "entregas": [
+      "Portfólio filtrável de vídeos",
+      "Página de venda de cursos",
+      "Atendimento pelo WhatsApp"
+    ]
+  }
+]

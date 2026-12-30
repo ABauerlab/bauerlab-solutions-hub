@@ -1,24 +1,16 @@
-import Metodologia from "@/views/Metodologia";
 import JsonLd from "@/components/JsonLd";
+import Metodologia from "@/views/Metodologia";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/schema";
 
-export const metadata = pageMetadata({
-  title: "Metodologia: Do briefing à entrega",
-  description:
-    "Conheça o processo de trabalho da BauerLab: diagnóstico, proposta, produção, validação, entrega e relatório periódico.",
-  path: "/metodologia",
-});
+const description = "As seis etapas de um projeto na BauerLab e o que você recebe em cada uma, do diagnóstico gratuito ao relatório semanal.";
 
-const breadcrumb = breadcrumbJsonLd([
-  { name: "Início", path: "/" },
-  { name: "Metodologia", path: "/metodologia" },
-]);
+export const metadata = pageMetadata({ title: "Como trabalhamos: do diagnóstico à entrega", description, path: "/metodologia" });
 
 export default function Page() {
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Metodologia", path: "/metodologia" }])} />
       <Metodologia />
     </>
   );

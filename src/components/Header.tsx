@@ -1,121 +1,96 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, MessageCircle } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import Logo from "@/components/Logo";
 import { getWhatsAppUrl } from "@/lib/contact";
-import logo from "@/assets/logo.jpeg";
+import { cn } from "@/lib/utils";
 
 const navItems = [
-  { label: "Início", path: "/" },
-  { label: "Serviços", path: "/servicos" },
   { label: "Projetos", path: "/projetos" },
+  { label: "Serviços", path: "/servicos" },
+  { label: "Tráfego pago", path: "/trafego-pago" },
   { label: "Sobre", path: "/sobre" },
+  { label: "Blog", path: "/blog" },
   { label: "Contato", path: "/contato" },
 ];
 
 const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const pathname = usePathname();
+  const caminho = usePathname().replace(/\/$/, "") || "/";
+  const [rolou, setRolou] = useState(false);
+  const [aberto, setAberto] = useState(false);
+  const sobreVioleta = caminho === "/" && !rolou && !aberto;
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const medir = () => setRolou(window.scrollY > 24);
+    medir();
+    window.addEventListener("scroll", medir, { passive: true });
+    return () => window.removeEventListener("scroll", medir);
   }, []);
 
+  useEffect(() => setAberto(false), [caminho]);
+
   useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
+    document.body.style.overflow = aberto ? "hidden" : "";
+    if (!aberto) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setAberto(false);
+    window.addEventListener("keydown", esc);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", esc);
+    };
+  }, [aberto]);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-background/95 backdrop-blur-md border-b border-border py-3" : "bg-transparent py-5"
-      }`}
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+        sobreVioleta ? "text-white" : "text-foreground",
+        (rolou || aberto) && "bg-background shadow-[0_1px_0_hsl(var(--border))]",
+      )}
     >
-      <div className="container mx-auto flex items-center justify-between px-4 md:px-8">
-        <Link href="/" className="flex items-center gap-2 font-heading text-xl md:text-2xl font-bold tracking-tight">
-          <img
-            src={logo.src}
-            alt="BauerLab"
-            className="w-8 h-8 md:w-9 md:h-9 rounded-md object-cover"
-            loading="eager"
-            fetchPriority="high"
-          />
-          Bauer<span className="text-primary">Lab</span>
+      <div className="container flex h-[4.5rem] items-center justify-between px-5 md:px-8">
+        <Link href="/" aria-label="BauerLab, página inicial">
+          <Logo variante={sobreVioleta ? "mono" : "cor"} />
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-8">
-          {navItems.map((item) => (
-            <Link
-              key={item.path}
-              href={item.path}
-              className={`text-sm font-bold transition-colors ${
-                pathname === item.path ? "text-primary" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <a
-            href={getWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-[#25D366] text-white px-5 py-2.5 rounded-md text-sm font-heading font-bold hover:bg-[#128C7E] transition-all flex items-center gap-2"
-          >
-            <MessageCircle size={18} /> Orçamento Rápido
+        <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">
+          {navItems.map((item) => {
+            const ativo = caminho.startsWith(item.path);
+            return (
+              <Link key={item.path} href={item.path} aria-current={ativo ? "page" : undefined}
+                className={cn("text-[0.95rem] font-medium underline-offset-8 hover:underline", ativo && "underline decoration-2")}>
+                {item.label}
+              </Link>
+            );
+          })}
+          <a href={getWhatsAppUrl("Olá! Quero pedir um orçamento.")} target="_blank" rel="noopener noreferrer"
+            className={cn("botao ml-2 px-5 py-2.5 text-[0.95rem]", sobreVioleta ? "bg-white text-[hsl(256_87%_46%)] hover:bg-white/90" : "bg-foreground text-background hover:bg-foreground/85")}>
+            Pedir orçamento
           </a>
         </nav>
 
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden text-foreground p-2"
-          aria-label="Menu"
-        >
-          {mobileOpen ? <X size={28} /> : <Menu size={28} />}
+        <button type="button" onClick={() => setAberto(!aberto)} aria-expanded={aberto} aria-controls="menu-celular" className="-mr-2 grid h-11 w-11 place-items-center lg:hidden">
+          {aberto ? <X size={26} aria-hidden /> : <Menu size={26} aria-hidden />}
+          <span className="sr-only">{aberto ? "Fechar menu" : "Abrir menu"}</span>
         </button>
       </div>
 
-      {/* Mobile Nav */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, x: "100%" }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-0 z-40 lg:hidden bg-background flex flex-col p-8 pt-24"
-          >
-            <nav className="flex flex-col gap-6">
-              {navItems.map((item) => (
-                <Link
-                  key={item.path}
-                  href={item.path}
-                  className={`text-2xl font-bold ${
-                    pathname === item.path ? "text-primary" : "text-foreground"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
-              <a
-                href={getWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 bg-[#25D366] text-white px-6 py-4 rounded-md text-lg font-heading font-bold text-center flex items-center justify-center gap-2"
-              >
-                <MessageCircle size={22} /> WhatsApp Direto
-              </a>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {aberto && (
+        <nav id="menu-celular" aria-label="Principal" className="flex h-[calc(100dvh-4.5rem)] flex-col overflow-y-auto bg-background px-5 pb-8 lg:hidden">
+          {navItems.map((item) => (
+            <Link key={item.path} href={item.path} onClick={() => setAberto(false)} aria-current={caminho.startsWith(item.path) ? "page" : undefined}
+              className="titulo border-b border-border py-4 text-3xl aria-[current=page]:text-primary">
+              {item.label}
+            </Link>
+          ))}
+          <a href={getWhatsAppUrl("Olá! Quero pedir um orçamento.")} target="_blank" rel="noopener noreferrer" className="botao-cheio mt-auto py-4 text-lg">
+            Pedir orçamento no WhatsApp
+          </a>
+        </nav>
+      )}
     </header>
   );
 };

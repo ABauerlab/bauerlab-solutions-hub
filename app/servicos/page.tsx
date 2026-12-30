@@ -1,24 +1,16 @@
-import Services from "@/views/Services";
 import JsonLd from "@/components/JsonLd";
+import Services from "@/views/Services";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/schema";
 
-export const metadata = pageMetadata({
-  title: "Serviços: Soluções completas para sua marca",
-  description:
-    "Cada área funciona de forma independente, mas integrada: branding, sistemas digitais, tráfego pago, audiovisual, ativação de marca e materiais físicos.",
-  path: "/servicos",
-});
+const description = "Sites e sistemas, tráfego pago, identidade visual, audiovisual, impressos, ativação de marca e consultoria digital com a mesma equipe em BH.";
 
-const breadcrumb = breadcrumbJsonLd([
-  { name: "Início", path: "/" },
-  { name: "Serviços", path: "/servicos" },
-]);
+export const metadata = pageMetadata({ title: "Serviços: sites, sistemas, tráfego e marca", description, path: "/servicos" });
 
 export default function Page() {
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Serviços", path: "/servicos" }])} />
       <Services />
     </>
   );

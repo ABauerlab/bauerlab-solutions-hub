@@ -1,80 +1,62 @@
 import Link from "next/link";
-import { getEmail, getWhatsAppUrl } from "@/lib/contact";
-import logo from "@/assets/logo.jpeg";
+import Logo from "@/components/Logo";
+import { servicos } from "@/lib/servicos";
+import { getWhatsAppUrl } from "@/lib/contact";
+import { BUSINESS } from "@/lib/site";
 
-const Footer = () => {
-  const email = getEmail();
+const empresa = [
+  { nome: "Projetos", caminho: "/projetos" },
+  { nome: "Empresas do grupo", caminho: "/empresas-do-grupo" },
+  { nome: "Metodologia", caminho: "/metodologia" },
+  { nome: "Design gráfico", caminho: "/design-grafico" },
+  { nome: "Sobre", caminho: "/sobre" },
+  { nome: "Blog", caminho: "/blog" },
+  { nome: "Carreiras", caminho: "/carreiras" },
+  { nome: "Kit de imprensa", caminho: "/kit-imprensa" },
+];
 
-  return (
-    <footer className="border-t border-border bg-card">
-      <div className="container mx-auto px-4 md:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-          <div className="md:col-span-1">
-            <Link href="/" className="flex items-center gap-2 font-heading text-2xl font-bold tracking-tight">
-              <img src={logo.src} alt="BauerLab" className="w-9 h-9 rounded-md object-cover" />
-              Bauer<span className="text-primary">Lab</span>
-            </Link>
-            <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              Estruturamos marcas e negócios por meio de soluções digitais, audiovisuais, físicas e de ativação de marca.
-            </p>
-          </div>
+const item = "text-muted-foreground transition-colors hover:text-foreground";
 
-          <div>
-            <h3 className="font-heading font-semibold text-sm mb-4 text-foreground">Serviços</h3>
-            <div className="flex flex-col gap-2.5">
-              <Link href="/audiovisual" className="text-sm text-muted-foreground hover:text-primary transition-colors">Audiovisual</Link>
-              <Link href="/ativacao-de-marca" className="text-sm text-muted-foreground hover:text-primary transition-colors">Ativação de Marca</Link>
-              <Link href="/sistemas-digital" className="text-sm text-muted-foreground hover:text-primary transition-colors">Sistemas & Digital</Link>
-              <Link href="/trafego-pago" className="text-sm text-muted-foreground hover:text-primary transition-colors">Tráfego Pago & Performance</Link>
-              <Link href="/posicionamento-marca" className="text-sm text-muted-foreground hover:text-primary transition-colors">Posicionamento & Marca</Link>
-              <Link href="/materiais-fisicos" className="text-sm text-muted-foreground hover:text-primary transition-colors">Materiais Físicos</Link>
-              <Link href="/consultoria-digital" className="text-sm text-muted-foreground hover:text-primary transition-colors">Consultoria Digital</Link>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="font-heading font-semibold text-sm mb-4 text-foreground">Empresa</h3>
-            <div className="flex flex-col gap-2.5">
-              <Link href="/projetos" className="text-sm text-muted-foreground hover:text-primary transition-colors">Projetos</Link>
-              <Link href="/empresas-do-grupo" className="text-sm text-muted-foreground hover:text-primary transition-colors">Empresas do Grupo</Link>
-              <Link href="/metodologia" className="text-sm text-muted-foreground hover:text-primary transition-colors">Metodologia</Link>
-              <Link href="/blog" className="text-sm text-muted-foreground hover:text-primary transition-colors">Blog</Link>
-              <Link href="/carreiras" className="text-sm text-muted-foreground hover:text-primary transition-colors">Carreiras</Link>
-              <Link href="/kit-imprensa" className="text-sm text-muted-foreground hover:text-primary transition-colors">Kit de Imprensa</Link>
-              <Link href="/sobre" className="text-sm text-muted-foreground hover:text-primary transition-colors">Sobre</Link>
-              <Link href="/contato" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contato</Link>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="font-heading font-semibold text-sm mb-4 text-foreground">Contato</h3>
-            <div className="flex flex-col gap-2.5">
-              <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                WhatsApp
-              </a>
-              <a href={`mailto:${email}`} className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                {email}
-              </a>
-              <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                R. Rio de Janeiro, 462, Centro, Sala 2217<br />
-                Belo Horizonte - MG, 30160-041
-              </p>
-              <p className="text-xs text-muted-foreground">CNPJ: 58.481.181/0001-03</p>
-            </div>
-          </div>
+const Footer = () => (
+  <footer className="tinta">
+    <div className="container px-5 py-14 md:px-8 md:py-20">
+      <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
+        <div>
+          <Logo />
+          <p className="mt-5 max-w-[34ch] leading-relaxed text-muted-foreground">
+            Agência digital de Belo Horizonte. Sites, sistemas, tráfego pago, marca e audiovisual feitos pela mesma equipe.
+          </p>
         </div>
-
-        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} BauerLab. Todos os direitos reservados.
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Feito com precisão.
-          </p>
+        <nav aria-label="Serviços">
+          <h2 className="mb-4 font-semibold">Serviços</h2>
+          <ul className="space-y-2.5">
+            {servicos.map((s) => <li key={s.caminho}><Link href={s.caminho} className={item}>{s.nome}</Link></li>)}
+          </ul>
+        </nav>
+        <nav aria-label="Empresa">
+          <h2 className="mb-4 font-semibold">BauerLab</h2>
+          <ul className="space-y-2.5">
+            {empresa.map((s) => <li key={s.caminho}><Link href={s.caminho} className={item}>{s.nome}</Link></li>)}
+          </ul>
+        </nav>
+        <div>
+          <h2 className="mb-4 font-semibold">Contato</h2>
+          <ul className="space-y-2.5">
+            <li><a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className={item}>WhatsApp (31) 99802-1169</a></li>
+            <li><a href={`mailto:${BUSINESS.email}`} className={`${item} break-all`}>{BUSINESS.email}</a></li>
+            <li><a href={BUSINESS.instagram} target="_blank" rel="noopener noreferrer" className={item}>Instagram @abauerlab</a></li>
+          </ul>
+          <address className="mt-5 not-italic leading-relaxed text-muted-foreground">
+            R. Rio de Janeiro, 462, sala 2217<br />Centro, Belo Horizonte, MG<br />30160-041
+          </address>
         </div>
       </div>
-    </footer>
-  );
-};
+      <div className="mt-14 flex flex-col gap-2 border-t border-border pt-6 text-sm text-muted-foreground md:flex-row md:justify-between">
+        <p>© {new Date().getFullYear()} BauerLab. Todos os direitos reservados.</p>
+        <p>CNPJ {BUSINESS.cnpj}</p>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;
