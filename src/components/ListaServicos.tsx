@@ -25,7 +25,7 @@ const ListaServicos = () => {
           Site, anúncio e marca feitos por fornecedores diferentes acabam falando línguas diferentes. Aqui eles nascem juntos.
         </p>
         <Link href="/servicos" className="link mt-6">Conhecer os serviços <ArrowRight size={18} aria-hidden /></Link>
-        <div aria-hidden className="captura mt-10 hidden aspect-[4/3] lg:block">
+        <div aria-hidden className="captura mt-10 hidden aspect-[16/10] lg:block">
           {servicos.map((s, i) => vistos.includes(i) && (
             <div key={s.caminho} className={cn("cortina", i === ativo && "cortina-aberta")}>
               {"foto" in s

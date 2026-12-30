@@ -18,7 +18,7 @@ const ProjetoCartao = ({ projeto, comCelular, sizes, className }: Props) => (
         <Captura slug={projeto.slug} alt={`Página inicial de ${projeto.nome}`} sizes={sizes ?? (comCelular ? "(max-width: 768px) 85vw, 50vw" : undefined)} className="h-full object-cover object-top transition-transform duration-700 ease-out will-change-transform group-hover:scale-[1.025]" />
       </div>
       {comCelular && (
-        <div className="celular absolute bottom-0 right-0 aspect-[9/18.5] w-[21%] min-w-[84px] transition-transform duration-500 ease-out will-change-transform group-hover:-translate-y-3">
+        <div className="celular absolute bottom-0 right-0 aspect-[9/18] w-[21%] min-w-[84px] transition-transform duration-500 ease-out will-change-transform group-hover:-translate-y-3">
           <Captura slug={projeto.slug} tipo="mobile" alt="" className="h-full object-cover object-top" />
         </div>
       )}
