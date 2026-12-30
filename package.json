@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "eslint .",
     "vitrine": "node scripts/vitrine.mjs",
+    "sincronizar": "bash scripts/sincronizar-vitrine.sh",
     "prebuild": "node scripts/og.mjs"
   },
   "dependencies": {

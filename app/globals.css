@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Enquanto a Archivo não chega, a fonte do aparelho ocupa o mesmo espaço: em rede lenta o título não pula de linha. */
+@font-face { font-family: "Archivo Reserva"; font-weight: 400; font-stretch: 100%; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Roboto"); size-adjust: 98.7%; ascent-override: 88.96%; descent-override: 21.28%; line-gap-override: 0%; }
+@font-face { font-family: "Archivo Reserva"; font-weight: 700; font-stretch: 100%; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"); size-adjust: 98.7%; ascent-override: 88.96%; descent-override: 21.28%; line-gap-override: 0%; }
+@font-face { font-family: "Archivo Reserva"; font-weight: 700; font-stretch: 112%; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"); size-adjust: 110.8%; ascent-override: 79.2%; descent-override: 19%; line-gap-override: 0%; }
+
 @layer base {
   :root {
     --background: 255 33% 98%;
@@ -78,8 +83,8 @@
   .botao-linha { @apply botao border border-foreground/30 hover:border-foreground hover:bg-foreground/5; }
   .link { @apply inline-flex items-center gap-1.5 font-semibold underline decoration-primary/40 decoration-2 underline-offset-[6px] transition-colors hover:decoration-primary; }
 
-  .captura { @apply overflow-hidden rounded-xl bg-muted; box-shadow: 0 0 0 1px hsl(256 32% 9% / 0.09), 0 24px 48px -24px hsl(256 45% 20% / 0.35); }
-  .celular { @apply overflow-hidden rounded-[1.6rem] border-[5px] border-[#15101f] bg-[#15101f]; box-shadow: 0 26px 44px -18px hsl(256 45% 14% / 0.55); }
+  .captura { @apply relative overflow-hidden rounded-xl bg-muted; box-shadow: 0 0 0 1px hsl(256 32% 9% / 0.09), 0 24px 48px -24px hsl(256 45% 20% / 0.35); }
+  .celular { @apply relative overflow-hidden rounded-[1.6rem] border-[5px] border-[#15101f] bg-[#15101f]; box-shadow: 0 26px 44px -18px hsl(256 45% 14% / 0.55); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -91,13 +96,36 @@
 .vitrine-palco { position: relative; flex: 1 1 auto; min-height: 21rem; margin-top: 1.25rem; perspective: 1500px; perspective-origin: 70% 0%; --l: 46vw; --passo: 21vw; }
 .vitrine-tela {
   position: absolute; left: calc(74vw - var(--i) * var(--passo)); top: 3.5rem; width: var(--l); aspect-ratio: 10 / 16;
-  transform: translate3d(0, var(--sobe, 0px), calc(var(--i) * -46px)) rotateY(26deg); transform-origin: 0 100%;
-  overflow: hidden; border-radius: 10px; background: #fff; outline-offset: 4px;
+  transform: translate3d(0, var(--sobe, 0px), calc(var(--i) * -46px)) rotateY(calc(26deg - var(--abre, 0) * 20deg)); transform-origin: 0 100%;
+  overflow: hidden; border-radius: 10px; background: #fff; outline-offset: 4px; will-change: transform; backface-visibility: hidden;
   box-shadow: -14px 10px 34px -10px hsl(256 70% 18% / 0.55);
   animation: subir 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc((11 - var(--i)) * 45ms);
 }
 @keyframes subir { from { translate: 0 46vh; } }
 @media (min-width: 768px) {
   .vitrine-palco { position: absolute; inset: 0; pointer-events: none; margin: 0; perspective: 2100px; perspective-origin: 78% 10%; --l: clamp(380px, 36vw, 620px); --passo: 9.4vw; }
-  .vitrine-tela { pointer-events: auto; left: calc(67vw - var(--i) * var(--passo)); top: auto; bottom: calc(-7vh - var(--i) * 0.9vh); aspect-ratio: 16 / 10; transform: translate3d(0, var(--sobe, 0px), calc(var(--i) * -70px)) rotateY(30deg); border-radius: 12px; }
+  .vitrine-tela { pointer-events: auto; left: calc(67vw - var(--i) * var(--passo)); top: auto; bottom: calc(-7vh - var(--i) * 0.9vh); aspect-ratio: 16 / 10; transform: translate3d(0, var(--sobe, 0px), calc(var(--i) * -70px)) translateX(calc((5.5 - var(--i)) * var(--abre, 0) * 2.4vw)) rotateY(calc(30deg - var(--abre, 0) * 26deg)); border-radius: 12px; }
 }
+
+/* Título da abertura: cada palavra sobe de trás de uma linha. */
+.palavra { display: inline-block; overflow: hidden; padding: 0.08em 0.06em 0.2em 0; margin: -0.08em -0.06em -0.2em 0; vertical-align: top; }
+.palavra > span { display: inline-block; animation: palavra 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@keyframes palavra { from { transform: translateY(115%); } }
+
+/* Captura mais nova, por cima da que veio no build. Ver Captura.tsx. */
+.captura-nova { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 600ms ease, transform 700ms ease-out; }
+.captura-pronta { opacity: 1; }
+
+/* Movimento ligado à rolagem: --p vai de 0 a 1 enquanto o elemento atravessa a tela. */
+.tela-rolante { transform: translate3d(0, calc(clamp(0, (var(--p, 0) - 0.42) * 2, 1) * -36%), 0); will-change: transform; }
+.esteira { width: 100vw; margin-inline: calc(50% - 50vw); display: flex; gap: 1.25rem; overflow: hidden; padding: 0.5rem 1.25rem 2.5rem; }
+.esteira > * { transform: translate3d(calc(var(--p, 0) * -170vw), 0, 0); }
+.etapa { position: relative; border-top: 2px solid hsl(var(--border)); }
+.etapa::before { content: ""; position: absolute; inset: -2px 0 auto; height: 2px; background: hsl(var(--primary)); transform-origin: 0 50%; transform: scaleX(clamp(0, (var(--p, 1) - 0.12) * 8 - var(--i), 1)); }
+@media (min-width: 768px) { .esteira { gap: 2rem; padding-inline: 2rem; } .esteira > * { transform: translate3d(calc(var(--p, 0) * -95vw), 0, 0); } }
+
+/* Serviços: a imagem do item ativo abre de baixo para cima. */
+.cortina { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path 0s 700ms; }
+.cortina > *, .cortina img { height: 100%; }
+.cortina-aberta { z-index: 1; clip-path: inset(0); animation: cortina 700ms cubic-bezier(0.16, 1, 0.3, 1); transition: none; }
+@keyframes cortina { from { clip-path: inset(100% 0 0 0); } }

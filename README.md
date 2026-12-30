@@ -8,12 +8,13 @@ Site institucional da BauerLab (bauerlab.com.br). Next.js com exportação está
 npm install
 npm run dev       # abre em http://localhost:3000
 npm run build     # gera o site na pasta out/
+npm run sincronizar  # traz as últimas telas fotografadas pelo robô
 npm run vitrine   # fotografa de novo os sites do portfólio
 ```
 
 ## Publicar na Hostinger
 
-1. Rode `npm run build`.
+1. Rode `npm run sincronizar` e depois `npm run build`.
 2. Suba o **conteúdo** da pasta `out/` para a `public_html` do bauerlab.com.br, incluindo o arquivo oculto `.htaccess`.
 
 ## Como o portfólio se atualiza sozinho

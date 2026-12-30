@@ -37,7 +37,7 @@ const TrafegoPago = () => (
     </Section>
 
     <Section>
-      <h2 className="titulo-2 max-w-[18ch]">Como estruturamos uma campanha.</h2>
+      <h2 className="titulo-2 max-w-[12.2em]">Como estruturamos uma campanha.</h2>
       <ol className="mt-10 border-t border-border md:mt-14">
         {etapas.map((e, i) => (
           <li key={e.titulo} className="grid gap-2 border-b border-border py-6 md:grid-cols-[1fr_1.6fr] md:gap-12 md:py-8">

@@ -14,6 +14,8 @@ export interface PaginaServico {
   /** Projetos do portfólio que aparecem na página. O primeiro vira imagem de abertura quando capa é true. */
   projetos: string[];
   capa?: boolean;
+  /** Foto ilustrativa de public/servicos-fotos, para serviços sem tela para mostrar. */
+  foto?: string;
 }
 
 export const paginasServico = {
@@ -118,6 +120,7 @@ export const paginasServico = {
   },
   impressos: {
     caminho: "/materiais-fisicos",
+    foto: "impressos",
     nome: "Materiais impressos",
     metaTitulo: "Materiais impressos e gráfica em Belo Horizonte",
     metaDescricao: "Cartões, adesivos, embalagens, banners e papelaria com design e produção acompanhada até a entrega. Impressos no padrão da sua marca.",

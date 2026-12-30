@@ -2,7 +2,8 @@ import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
-  content: ["./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  // Os componentes de src/components/ui não são usados no site: fora daqui, não pesam no CSS.
+  content: ["./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}", "!./src/components/ui/**"],
   prefix: "",
   theme: {
     container: {
@@ -14,8 +15,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
-        body: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
+        heading: ['var(--font-archivo)', '"Archivo Reserva"', 'system-ui', 'sans-serif'],
+        body: ['var(--font-archivo)', '"Archivo Reserva"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

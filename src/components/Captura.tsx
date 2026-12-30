@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { capturas, type Manifesto, type SiteCapturado, type TipoCaptura } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 
@@ -12,17 +12,20 @@ import { cn } from "@/lib/utils";
 const MANIFESTO_AO_VIVO = "https://raw.githubusercontent.com/ABauerlab/bauerlab-solutions-hub/vitrine/manifest.json";
 
 let pedido: Promise<Manifesto | null> | null = null;
+/** Guardado fora do React: nas próximas páginas a imagem nova já é a primeira a aparecer. */
+let guardado: Manifesto | null = null;
 const buscarManifesto = () =>
   (pedido ??= fetch(MANIFESTO_AO_VIVO)
     .then((r) => (r.ok ? r.json() : null))
-    .then((m: Manifesto | null) => (m?.base && m.verificadoEm > capturas.verificadoEm ? m : null))
+    .then((m: Manifesto | null) => (guardado = m?.base && m.verificadoEm > capturas.verificadoEm ? m : null))
     .catch(() => null));
 
 export function useManifesto() {
-  const [aoVivo, setAoVivo] = useState<Manifesto | null>(null);
+  const [aoVivo, setAoVivo] = useState<Manifesto | null>(guardado);
   useEffect(() => {
+    if (guardado) return;
     let ativo = true;
-    const id = window.setTimeout(() => buscarManifesto().then((m) => ativo && setAoVivo(m)), 1200);
+    const id = window.setTimeout(() => buscarManifesto().then((m) => ativo && setAoVivo(m)), 600);
     return () => {
       ativo = false;
       window.clearTimeout(id);
@@ -44,38 +47,63 @@ interface CapturaProps {
   className?: string;
 }
 
+interface Fonte { base: string; site: SiteCapturado }
+
+const fonteNova = (m: Manifesto | null, slug: string, tipo: TipoCaptura): Fonte | null => {
+  const nova = m?.sites[slug];
+  return m?.base && nova && nova[tipo].arquivo !== capturas.sites[slug][tipo].arquivo ? { base: m.base, site: nova } : null;
+};
+
+/**
+ * Uma imagem que já apareceu nunca tem o endereço trocado: isso a apagava por um instante.
+ * A versão nova é carregada por cima, invisível, e surge em transição quando está pronta.
+ */
 const Captura = ({ slug, alt, tipo = "capa", mobileEmTelaPequena, sizes = "(max-width: 768px) 100vw, 50vw", prioridade, className }: CapturaProps) => {
   const aoVivo = useManifesto();
-  const embutida = capturas.sites[slug];
-  const [atual, setAtual] = useState<{ base: string; site: SiteCapturado }>({ base: LOCAL, site: embutida });
+  const local = useMemo<Fonte>(() => ({ base: LOCAL, site: capturas.sites[slug] }), [slug]);
+  const [atual, setAtual] = useState<Fonte>(() => fonteNova(guardado, slug, tipo) ?? local);
+  const [camada, setCamada] = useState<Fonte | null>(null);
+  const [pronta, setPronta] = useState(false);
+  const ref = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    const nova = aoVivo?.sites[slug];
-    if (!aoVivo?.base || !nova || nova[tipo].arquivo === embutida[tipo].arquivo) return;
-    const teste = new Image();
-    teste.onload = () => setAtual({ base: aoVivo.base!, site: nova });
-    teste.src = aoVivo.base + nova[tipo === "capa" ? "mini" : tipo].arquivo;
-  }, [aoVivo, embutida, slug, tipo]);
+    const nova = fonteNova(aoVivo, slug, tipo);
+    if (!nova || atual.base === nova.base || camada) return;
+    if (ref.current?.complete) setCamada(nova);
+    else setAtual(nova); // ainda não apareceu: já carrega a nova
+    // Só reage à chegada do manifesto.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aoVivo]);
 
-  const { base, site } = atual;
-  const img = site[tipo];
+  const imagem = ({ base, site }: Fonte, porCima: boolean) => {
+    const img = site[tipo];
+    return (
+      <picture>
+        {mobileEmTelaPequena && <source media="(max-width: 767px)" srcSet={base + site.mobile.arquivo} width={site.mobile.w} height={site.mobile.h} />}
+        <img
+          ref={porCima ? undefined : ref}
+          src={base + img.arquivo}
+          srcSet={tipo === "capa" ? `${base}${site.mini.arquivo} ${site.mini.w}w, ${base}${img.arquivo} ${img.w}w` : undefined}
+          sizes={tipo === "capa" ? sizes : undefined}
+          width={img.w}
+          height={img.h}
+          alt={porCima ? "" : alt}
+          loading={prioridade && !porCima ? "eager" : "lazy"}
+          decoding="async"
+          draggable={false}
+          onLoad={porCima ? (e) => { e.currentTarget.decode().catch(() => undefined).then(() => setPronta(true)); } : undefined}
+          onError={() => (porCima ? setCamada(null) : base !== LOCAL && setAtual(local))}
+          className={cn("block h-auto w-full", className, porCima && "captura-nova", porCima && pronta && "captura-pronta")}
+        />
+      </picture>
+    );
+  };
+
   return (
-    <picture>
-      {mobileEmTelaPequena && <source media="(max-width: 767px)" srcSet={base + site.mobile.arquivo} width={site.mobile.w} height={site.mobile.h} />}
-      <img
-        src={base + img.arquivo}
-        srcSet={tipo === "capa" ? `${base}${site.mini.arquivo} ${site.mini.w}w, ${base}${img.arquivo} ${img.w}w` : undefined}
-        sizes={tipo === "capa" ? sizes : undefined}
-        width={img.w}
-        height={img.h}
-        alt={alt}
-        loading={prioridade ? "eager" : "lazy"}
-        decoding="async"
-        draggable={false}
-        onError={() => base !== LOCAL && setAtual({ base: LOCAL, site: embutida })}
-        className={cn("block h-auto w-full", className)}
-      />
-    </picture>
+    <>
+      {imagem(atual, false)}
+      {camada && imagem(camada, true)}
+    </>
   );
 };
 

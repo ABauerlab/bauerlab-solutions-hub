@@ -47,7 +47,7 @@ const Projetos = () => {
           <div className="grid gap-x-10 gap-y-14 md:grid-cols-2 md:gap-y-20 xl:grid-cols-6">
             {lista.map((p, i) => {
               const grande = i % 5 < 2;
-              return <ProjetoCartao key={p.slug} projeto={p} comCelular={grande} sizes={grande ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 33vw"} className={grande ? "xl:col-span-3" : "xl:col-span-2"} />;
+              return <ProjetoCartao key={p.slug} projeto={p} comCelular={grande} sizes={grande ? "(max-width: 768px) 85vw, 50vw" : "(max-width: 768px) 100vw, 33vw"} className={grande ? "xl:col-span-3" : "xl:col-span-2"} />;
             })}
           </div>
         </div>

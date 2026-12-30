@@ -14,7 +14,7 @@ const CTASection = ({
   <section className="violeta">
     <div className="container grid gap-8 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[1.6fr_1fr] lg:items-end">
       <div>
-        <h2 className="titulo-1 max-w-[16ch]">{title}</h2>
+        <h2 className="titulo-1 max-w-[10.8em]">{title}</h2>
         <p className="mt-5 max-w-[52ch] text-lg leading-relaxed">{description}</p>
       </div>
       <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">

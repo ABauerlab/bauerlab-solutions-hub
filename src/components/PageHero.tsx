@@ -23,7 +23,7 @@ const PageHero = ({ tag, pai, title, description, children }: PageHeroProps) => 
           </ol>
         </nav>
       )}
-      <h1 className="titulo-1 max-w-[17ch]">{title}</h1>
+      <h1 className="titulo-1 max-w-[11.5em]">{title}</h1>
       <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted-foreground md:text-xl">{description}</p>
       {children}
     </div>
