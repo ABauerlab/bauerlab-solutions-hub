@@ -1,43 +1,17 @@
-import TrafegoPago from "@/views/TrafegoPago";
 import JsonLd from "@/components/JsonLd";
+import TrafegoPago from "@/views/TrafegoPago";
 import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbJsonLd, serviceJsonLd, faqJsonLd } from "@/lib/schema";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/schema";
 
-const title = "Tráfego Pago & Performance: Resultados Reais";
-const description =
-  "Resultados reais de contas de anúncio que operamos: CTR, CPC, custo por lead e por conversa. Sem números inventados ou projeções genéricas.";
+const description = "Gestão de tráfego com rastreamento conferido e relatório semanal. Veja CTR, custo por clique, lead e conversa de contas reais que operamos.";
 
-export const metadata = pageMetadata({ title, description, path: "/trafego-pago" });
-
-const breadcrumb = breadcrumbJsonLd([
-  { name: "Início", path: "/" },
-  { name: "Serviços", path: "/servicos" },
-  { name: "Tráfego Pago & Performance", path: "/trafego-pago" },
-]);
-
-const service = serviceJsonLd({ name: "Tráfego Pago & Performance", description, path: "/trafego-pago" });
-
-const faq = faqJsonLd([
-  {
-    question: "Vocês garantem resultado com anúncios pagos?",
-    answer: "Não fazemos promessa de resultado garantido, cada conta e nicho tem um comportamento diferente. Trabalhamos com dados reais e relatório recorrente de performance.",
-  },
-  {
-    question: "Como sei se minha conta de anúncios está rastreando corretamente?",
-    answer: "Fazemos auditoria de rastreamento (pixel, eventos de conversão) antes de escalar qualquer campanha. Já identificamos e corrigimos falhas assim em contas de clientes reais.",
-  },
-  {
-    question: "Recebo relatório do desempenho da campanha?",
-    answer: "Sim. Rodamos relatório periódico de performance para clientes ativos, mostrando CTR, CPC, custo por resultado e evolução da conta.",
-  },
-]);
+export const metadata = pageMetadata({ title: "Tráfego pago em Belo Horizonte: gestão de anúncios", description, path: "/trafego-pago" });
 
 export default function Page() {
   return (
     <>
-      <JsonLd data={breadcrumb} />
-      <JsonLd data={service} />
-      <JsonLd data={faq} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Serviços", path: "/servicos" }, { name: "Tráfego pago", path: "/trafego-pago" }])} />
+      <JsonLd data={serviceJsonLd({ name: "Tráfego pago", description, path: "/trafego-pago" })} />
       <TrafegoPago />
     </>
   );

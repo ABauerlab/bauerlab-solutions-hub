@@ -1,62 +1,50 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import CTASection from "@/components/CTASection";
 import Layout from "@/components/Layout";
 import PageHero from "@/components/PageHero";
-import ServiceCard from "@/components/ServiceCard";
+import ProjetosRelacionados from "@/components/ProjetosRelacionados";
 import Section from "@/components/Section";
-import CTASection from "@/components/CTASection";
-import { Monitor, Palette, Video, Sparkles, Package, TrendingUp, ClipboardCheck } from "lucide-react";
+import { servicos } from "@/lib/servicos";
 
-const services = [
-  { title: "Posicionamento & Marca", description: "Branding, identidade visual, rebranding e posicionamento estratégico. Marcas que comunicam com clareza e se diferenciam no mercado.", path: "/posicionamento-marca", icon: <Palette size={24} /> },
-  { title: "Sistemas & Digital", description: "Sites institucionais, sistemas web, plataformas sob medida e estruturação digital completa. Tecnologia que resolve problemas reais.", path: "/sistemas-digital", icon: <Monitor size={24} /> },
-  { title: "Tráfego Pago & Performance", description: "Campanhas de geração de leads e conversas com números reais de CTR, CPC e custo por resultado. Sem projeção genérica.", path: "/trafego-pago", icon: <TrendingUp size={24} />, tone: "primary" as const },
-  { title: "Audiovisual", description: "Fotografia profissional, vídeos institucionais, conteúdo para redes sociais e captação de eventos. Imagem com propósito.", path: "/audiovisual", icon: <Video size={24} /> },
-  { title: "Ativação de Marca", description: "Experiências presenciais, ações promocionais, fotos instantâneas e conexão do físico com o digital. Marca que sai da tela.", path: "/ativacao-de-marca", icon: <Sparkles size={24} /> },
-  { title: "Materiais Físicos", description: "Cartões, adesivos, displays e materiais promocionais com qualidade premium. Extensão da marca no mundo real.", path: "/materiais-fisicos", icon: <Package size={24} /> },
-  { title: "Consultoria & Estruturação Digital", description: "Diagnóstico honesto da presença digital, planilhas de gestão e estruturação de processos. Antes de vender solução, entendemos o problema.", path: "/consultoria-digital", icon: <ClipboardCheck size={24} /> },
+const combinacoes = [
+  { titulo: "Abrindo a empresa", texto: "Marca, site e cartão prontos para o primeiro cliente." },
+  { titulo: "Querendo vender mais", texto: "Página de venda, criativos e tráfego pago no mesmo plano." },
+  { titulo: "Organizando a operação", texto: "Diagnóstico, sistema sob medida e automação do que é repetitivo." },
 ];
 
-const Services = () => {
-  return (
-    <Layout>
-      <PageHero
-        tag="Serviços"
-        title="Soluções completas para marcas que precisam de estrutura."
-        description="Cada área funciona de forma independente, mas integrada. Escolha o que sua marca precisa agora, e escale depois. Tudo com o mesmo padrão de qualidade, processo e profissionalismo."
-      />
-      <Section>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((service, index) => (
-            <ServiceCard key={service.path} {...service} index={index} />
+const Services = () => (
+  <Layout>
+    <PageHero tag="Serviços" title="Contrate uma área ou a equipe inteira." description="Cada serviço funciona sozinho. Juntos, eles economizam o tempo que você gastaria alinhando fornecedores." />
+
+    <section className="pb-14 md:pb-24">
+      <div className="container px-5 md:px-8">
+        <h2 className="sr-only">Lista de serviços</h2>
+        <ul className="border-t border-border">
+          {servicos.map((s) => (
+            <li key={s.caminho}>
+              <Link href={s.caminho} className="group grid items-center gap-x-10 gap-y-2 border-b border-border py-6 md:grid-cols-[1.3fr_1fr_auto] md:py-9">
+                <span className="titulo text-[clamp(1.8rem,4vw,3.4rem)] transition-colors group-hover:text-primary">{s.nome}</span>
+                <span className="texto max-w-[46ch]">{s.resumo}</span>
+                <ArrowRight aria-hidden size={28} className="hidden text-primary transition-transform duration-300 group-hover:translate-x-2 md:block" />
+              </Link>
+            </li>
           ))}
-        </div>
-      </Section>
+        </ul>
+      </div>
+    </section>
 
-      <Section className="border-t border-border">
-        <div className="max-w-3xl">
-          <h2 className="text-2xl md:text-3xl font-bold mb-6">Como funciona</h2>
-          <div className="space-y-4 text-muted-foreground leading-relaxed">
-            <p>
-              Você pode contratar um serviço isolado ou combinar vários. O processo é o mesmo: 
-              escutamos, planejamos, executamos e entregamos, com prazo, qualidade e acompanhamento profissional.
-            </p>
-            <p>
-              Cada projeto começa com um diagnóstico gratuito. Entendemos o que sua marca precisa 
-              e apresentamos a solução ideal, sem enrolação e sem vendas agressivas.
-            </p>
-            <p>
-              Se você não sabe por onde começar, a gente ajuda. Muitos dos nossos clientes chegam 
-              com uma necessidade específica e descobrem que a solução integrada traz muito mais resultado.
-            </p>
-          </div>
-        </div>
-      </Section>
+    <Section className="bg-secondary">
+      <h2 className="titulo-2 max-w-[20ch]">O que costuma andar junto.</h2>
+      <dl className="mt-10 grid gap-x-10 gap-y-8 md:mt-14 md:grid-cols-3">
+        {combinacoes.map((c) => <div key={c.titulo}><dt className="titulo-3">{c.titulo}</dt><dd className="texto mt-2 max-w-[40ch]">{c.texto}</dd></div>)}
+      </dl>
+      <Link href="/metodologia" className="link mt-10">Ver como trabalhamos <ArrowRight size={18} aria-hidden /></Link>
+    </Section>
 
-      <CTASection
-        title="Qual serviço sua marca precisa agora?"
-        description="Converse com a BauerLab e descubra. Diagnóstico gratuito, sem compromisso."
-      />
-    </Layout>
-  );
-};
+    <ProjetosRelacionados slugs={["sua-grafica-bh", "teggly", "parapente-arraial"]} titulo="Serviços virando projeto" />
+    <CTASection title="Não sabe qual deles escolher?" description="Conte o problema. No diagnóstico gratuito a gente diz o que resolve, mesmo que seja só um deles." />
+  </Layout>
+);
 
 export default Services;

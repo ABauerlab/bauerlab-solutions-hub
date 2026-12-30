@@ -1,24 +1,17 @@
-import Projetos from "@/views/Projetos";
 import JsonLd from "@/components/JsonLd";
+import Projetos from "@/views/Projetos";
 import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbJsonLd } from "@/lib/schema";
+import { breadcrumbJsonLd, listaProjetosJsonLd } from "@/lib/schema";
 
-export const metadata = pageMetadata({
-  title: "Portfólio de Projetos: Infraestrutura Digital & Design",
-  description:
-    "Confira os resultados reais que construímos para nossos clientes. Sites, sistemas e landing pages de alta performance.",
-  path: "/projetos",
-});
+const description = "Sites, lojas virtuais, sistemas e produtos próprios da BauerLab, com imagens atualizadas automaticamente e link para abrir cada projeto.";
 
-const breadcrumb = breadcrumbJsonLd([
-  { name: "Início", path: "/" },
-  { name: "Projetos", path: "/projetos" },
-]);
+export const metadata = pageMetadata({ title: "Portfólio: sites, lojas e sistemas no ar", description, path: "/projetos" });
 
 export default function Page() {
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Projetos", path: "/projetos" }])} />
+      <JsonLd data={listaProjetosJsonLd} />
       <Projetos />
     </>
   );

@@ -2,9 +2,9 @@ import { notFound } from "next/navigation";
 import BlogPost from "@/views/BlogPost";
 import JsonLd from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbJsonLd } from "@/lib/schema";
+import { breadcrumbJsonLd, ID_EMPRESA } from "@/lib/schema";
 import { blogPosts } from "@/lib/blog-posts";
-import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { SITE_URL, urlAbsoluta } from "@/lib/site";
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
@@ -17,6 +17,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   return pageMetadata({
     title: post.title,
     description: post.description,
+    tituloExato: post.title.length > 50,
     path: `/blog/${post.slug}`,
   });
 }
@@ -37,9 +38,13 @@ export default function Page({ params }: { params: { slug: string } }) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    author: { "@type": "Organization", name: SITE_NAME },
-    publisher: { "@type": "Organization", name: SITE_NAME },
-    url: `${SITE_URL}/blog/${post.slug}`,
+    dateModified: post.date,
+    inLanguage: "pt-BR",
+    articleSection: post.category,
+    image: `${SITE_URL}/og.jpg`,
+    author: { "@id": ID_EMPRESA },
+    publisher: { "@id": ID_EMPRESA },
+    mainEntityOfPage: urlAbsoluta(`/blog/${post.slug}`),
   };
 
   return (

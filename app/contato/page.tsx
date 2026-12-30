@@ -1,23 +1,16 @@
-import Contato from "@/views/Contato";
 import JsonLd from "@/components/JsonLd";
+import Contato from "@/views/Contato";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/schema";
 
-export const metadata = pageMetadata({
-  title: "Contato: Vamos conversar sobre o seu projeto",
-  description: "Fale com a BauerLab pelo WhatsApp ou e-mail. Diagnóstico gratuito, sem compromisso.",
-  path: "/contato",
-});
+const description = "Peça um orçamento ou um diagnóstico gratuito pelo WhatsApp (31) 99802-1169, por e-mail ou no Centro de Belo Horizonte.";
 
-const breadcrumb = breadcrumbJsonLd([
-  { name: "Início", path: "/" },
-  { name: "Contato", path: "/contato" },
-]);
+export const metadata = pageMetadata({ title: "Contato e orçamento", description, path: "/contato" });
 
 export default function Page() {
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Contato", path: "/contato" }])} />
       <Contato />
     </>
   );

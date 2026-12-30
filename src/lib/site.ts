@@ -15,3 +15,6 @@ export const BUSINESS = {
   whatsapp: "5531998021169",
   instagram: "https://www.instagram.com/abauerlab",
 };
+
+/** Endereço final de cada rota. A Hostinger serve pastas, então a barra no fim evita redirecionamento. */
+export const urlAbsoluta = (caminho: string) => `${SITE_URL}${caminho === "/" ? "" : caminho.replace(/\/$/, "")}/`;

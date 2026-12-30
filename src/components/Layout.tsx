@@ -1,30 +1,16 @@
-"use client";
-
-import { ReactNode, useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { ReactNode } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppButton from "./WhatsAppButton";
 
-interface LayoutProps {
-  children: ReactNode;
-}
-
-const Layout = ({ children }: LayoutProps) => {
-  const pathname = usePathname();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
-  return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-1">{children}</main>
-      <Footer />
-      <WhatsAppButton />
-    </div>
-  );
-};
+const Layout = ({ children }: { children: ReactNode }) => (
+  <div className="flex min-h-screen flex-col">
+    <a href="#conteudo" className="botao-cheio fixed left-4 top-3 z-[60] -translate-y-24 focus:translate-y-0">Pular para o conteúdo</a>
+    <Header />
+    <main id="conteudo" className="flex-1">{children}</main>
+    <Footer />
+    <WhatsAppButton />
+  </div>
+);
 
 export default Layout;

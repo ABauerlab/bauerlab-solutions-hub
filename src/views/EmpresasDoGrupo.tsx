@@ -1,94 +1,41 @@
-"use client";
-
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import Captura, { LinkDoSite } from "@/components/Captura";
+import CTASection from "@/components/CTASection";
 import Layout from "@/components/Layout";
 import PageHero from "@/components/PageHero";
+import ProjetosRelacionados from "@/components/ProjetosRelacionados";
 import Section from "@/components/Section";
-import CTASection from "@/components/CTASection";
-import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { caminhoProjeto, projetos } from "@/lib/portfolio";
 
-const companies = [
-  {
-    name: "Vista Kodara",
-    domain: "vistakodara.com.br",
-    url: "https://vistakodara.com.br",
-    description: "Streetwear com e-commerce próprio, operado como produto do grupo BauerLab.",
-    tone: "lime" as const,
-  },
-  {
-    name: "Asari",
-    domain: "asari.com.br",
-    url: "https://asari.com.br",
-    description: "E-commerce de peças artesanais, bolsas, miçanga e crochê, sediado em Belo Horizonte.",
-  },
-  {
-    name: "Mambaia",
-    domain: "mambaiabh.com.br",
-    url: "https://mambaiabh.com.br",
-    description: "Estúdio fotográfico, coworking criativo e locação de espaço na Praça Sete, BH. Parceiro oficial de audiovisual da BauerLab.",
-    tone: "primary" as const,
-  },
-];
+const marcas = projetos.filter((p) => p.grupo);
+const produtos = projetos.filter((p) => p.categoria === "produto").map((p) => p.slug);
 
-const EmpresasDoGrupo = () => {
-  return (
-    <Layout>
-      <PageHero
-        tag="Empresas do Grupo"
-        title="Um ecossistema de marcas próprias."
-        description="Além de atender clientes, a BauerLab constrói e opera suas próprias marcas. Elas servem como prova prática de tudo o que aplicamos para os nossos clientes."
-      />
-
-      <Section>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-          {companies.map((company, index) => {
-            const tone = company.tone;
-            const toneClasses =
-              tone === "primary"
-                ? "bg-primary border-transparent"
-                : tone === "lime"
-                ? "bg-lime border-transparent"
-                : "border border-border bg-card/40 hover:border-primary/40";
-            const textClasses = tone === "primary" ? "text-primary-foreground" : tone === "lime" ? "text-lime-foreground" : "";
-            const mutedClasses =
-              tone === "primary" ? "text-primary-foreground/70" : tone === "lime" ? "text-lime-foreground/70" : "text-muted-foreground";
-            const tagClasses = tone ? textClasses : "text-primary";
-            return (
-              <motion.a
-                key={company.name}
-                href={company.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className={`group block p-8 rounded-2xl transition-colors duration-500 h-full ${toneClasses}`}
-              >
-                <span className={`inline-block text-[10px] font-bold uppercase tracking-[0.2em] mb-4 ${tagClasses}`}>
-                  Marca do Grupo BauerLab
-                </span>
-                <h3 className={`font-heading font-bold text-2xl mb-3 transition-colors ${textClasses || "group-hover:text-primary"}`}>
-                  {company.name}
-                </h3>
-                <p className={`text-sm leading-relaxed mb-6 ${mutedClasses}`}>
-                  {company.description}
-                </p>
-                <div className={`flex items-center gap-2 text-sm font-bold ${tagClasses}`}>
-                  {company.domain} <ExternalLink size={14} />
-                </div>
-              </motion.a>
-            );
-          })}
-        </div>
-      </Section>
-
-      <CTASection
-        title="Quer construir uma marca própria assim?"
-        description="Aplicamos na BauerLab e no grupo o mesmo processo que estruturamos para os nossos clientes. Fale com a gente."
-      />
-    </Layout>
-  );
-};
+const EmpresasDoGrupo = () => (
+  <Layout>
+    <PageHero tag="Empresas do grupo" title="Marcas que a gente opera todo dia." description="Além de atender clientes, a BauerLab constrói e mantém negócios próprios. É neles que testamos o que depois recomendamos." />
+    <Section className="!pt-0">
+      <div className="space-y-16 md:space-y-28">
+        {marcas.map((p, i) => (
+          <article key={p.slug} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+            <div className={`captura aspect-[16/10] lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
+              <Captura slug={p.slug} alt={`Página inicial de ${p.nome}`} sizes="(max-width: 1024px) 100vw, 60vw" prioridade={i === 0} className="h-full object-cover object-top" />
+            </div>
+            <div className="lg:col-span-5">
+              <h2 className="titulo-2">{p.nome}</h2>
+              <p className="texto mt-4">{p.resumo}</p>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                <Link href={caminhoProjeto(p)} className="link">Ver o projeto <ArrowRight size={18} aria-hidden /></Link>
+                <LinkDoSite slug={p.slug} dominio={p.dominio} className="link">{p.dominio} <ArrowUpRight size={18} aria-hidden /></LinkDoSite>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </Section>
+    <ProjetosRelacionados slugs={produtos} titulo="Produtos digitais próprios" />
+    <CTASection title="Quer tirar a sua marca do papel?" description="Usamos com você o mesmo processo que usamos nas nossas." />
+  </Layout>
+);
 
 export default EmpresasDoGrupo;

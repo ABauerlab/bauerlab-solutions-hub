@@ -1,23 +1,16 @@
-import Carreiras from "@/views/Carreiras";
 import JsonLd from "@/components/JsonLd";
+import Carreiras from "@/views/Carreiras";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/schema";
 
-export const metadata = pageMetadata({
-  title: "Carreiras: Trabalhe na BauerLab",
-  description: "Banco de talentos da BauerLab. Sem vagas abertas no momento, mas sempre de olho em quem faz diferente.",
-  path: "/carreiras",
-});
+const description = "Envie seu portfólio para o banco de talentos da BauerLab: design, desenvolvimento, audiovisual, tráfego pago e atendimento.";
 
-const breadcrumb = breadcrumbJsonLd([
-  { name: "Início", path: "/" },
-  { name: "Carreiras", path: "/carreiras" },
-]);
+export const metadata = pageMetadata({ title: "Carreiras e banco de talentos", description, path: "/carreiras" });
 
 export default function Page() {
   return (
     <>
-      <JsonLd data={breadcrumb} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Carreiras", path: "/carreiras" }])} />
       <Carreiras />
     </>
   );

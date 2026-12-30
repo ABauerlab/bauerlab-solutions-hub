@@ -1,0 +1,555 @@
+{
+ "verificadoEm": "2026-12-30T14:30:46.106Z",
+ "sites": {
+  "sua-grafica-bh": {
+   "capa": {
+    "arquivo": "sua-grafica-bh-capa-67550cf3.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "sua-grafica-bh-mini-67550cf3.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "sua-grafica-bh-mobile-67550cf3.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "sua-grafica-bh-longa-67550cf3.webp",
+    "w": 960,
+    "h": 3467
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:29:38.939Z"
+  },
+  "teggly": {
+   "capa": {
+    "arquivo": "teggly-capa-2b7782e2.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "teggly-mini-2b7782e2.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "teggly-mobile-2b7782e2.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "teggly-longa-2b7782e2.webp",
+    "w": 960,
+    "h": 3467
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:29:38.939Z"
+  },
+  "sualojalab": {
+   "capa": {
+    "arquivo": "sualojalab-capa-11fe6d64.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "sualojalab-mini-11fe6d64.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "sualojalab-mobile-11fe6d64.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "sualojalab-longa-11fe6d64.webp",
+    "w": 960,
+    "h": 3467
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:29:38.939Z"
+  },
+  "vista-kodara": {
+   "capa": {
+    "arquivo": "vista-kodara-capa-4e9f2eff.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "vista-kodara-mini-4e9f2eff.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "vista-kodara-mobile-4e9f2eff.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "vista-kodara-longa-4e9f2eff.webp",
+    "w": 960,
+    "h": 3467
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:30:50.571Z"
+  },
+  "fluxo-dos-mercados": {
+   "capa": {
+    "arquivo": "fluxo-dos-mercados-capa-04706d1b.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "fluxo-dos-mercados-mini-04706d1b.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "fluxo-dos-mercados-mobile-04706d1b.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "fluxo-dos-mercados-longa-04706d1b.webp",
+    "w": 960,
+    "h": 3467
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:30:50.571Z"
+  },
+  "mister-barbosa": {
+   "capa": {
+    "arquivo": "mister-barbosa-capa-6e15e5fb.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "mister-barbosa-mini-6e15e5fb.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "mister-barbosa-mobile-6e15e5fb.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "mister-barbosa-longa-6e15e5fb.webp",
+    "w": 960,
+    "h": 3467
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:30:50.571Z"
+  },
+  "parapente-arraial": {
+   "capa": {
+    "arquivo": "parapente-arraial-capa-80286bf2.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "parapente-arraial-mini-80286bf2.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "parapente-arraial-mobile-80286bf2.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "parapente-arraial-longa-80286bf2.webp",
+    "w": 960,
+    "h": 3467
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:29:38.939Z"
+  },
+  "lucena-parquet": {
+   "capa": {
+    "arquivo": "lucena-parquet-capa-f0541674.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "lucena-parquet-mini-f0541674.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "lucena-parquet-mobile-f0541674.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "lucena-parquet-longa-f0541674.webp",
+    "w": 960,
+    "h": 3467
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:30:50.571Z"
+  },
+  "bruna-vitebro": {
+   "capa": {
+    "arquivo": "bruna-vitebro-capa-f05d1eda.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "bruna-vitebro-mini-f05d1eda.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "bruna-vitebro-mobile-f05d1eda.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "bruna-vitebro-longa-f05d1eda.webp",
+    "w": 960,
+    "h": 3467
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:30:50.571Z"
+  },
+  "mambaia": {
+   "capa": {
+    "arquivo": "mambaia-capa-6e42ff88.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "mambaia-mini-6e42ff88.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "mambaia-mobile-6e42ff88.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "mambaia-longa-6e42ff88.webp",
+    "w": 960,
+    "h": 3467
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:29:38.939Z"
+  },
+  "mindra-performance": {
+   "capa": {
+    "arquivo": "mindra-performance-capa-ebcd3362.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "mindra-performance-mini-ebcd3362.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "mindra-performance-mobile-ebcd3362.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "mindra-performance-longa-ebcd3362.webp",
+    "w": 960,
+    "h": 2975
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:29:38.939Z"
+  },
+  "obras-andrade-mendes": {
+   "capa": {
+    "arquivo": "obras-andrade-mendes-capa-b8b3107a.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "obras-andrade-mendes-mini-b8b3107a.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "obras-andrade-mendes-mobile-b8b3107a.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "obras-andrade-mendes-longa-b8b3107a.webp",
+    "w": 960,
+    "h": 3467
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:29:38.958Z"
+  },
+  "astroweb-atlas": {
+   "capa": {
+    "arquivo": "astroweb-atlas-capa-e714f9c5.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "astroweb-atlas-mini-e714f9c5.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "astroweb-atlas-mobile-e714f9c5.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "astroweb-atlas-longa-e714f9c5.webp",
+    "w": 960,
+    "h": 2688
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:29:38.958Z"
+  },
+  "espacio-elizete-tavares": {
+   "capa": {
+    "arquivo": "espacio-elizete-tavares-capa-efca9fe0.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "espacio-elizete-tavares-mini-efca9fe0.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "espacio-elizete-tavares-mobile-efca9fe0.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "espacio-elizete-tavares-longa-efca9fe0.webp",
+    "w": 960,
+    "h": 3467
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:29:38.958Z"
+  },
+  "asari": {
+   "capa": {
+    "arquivo": "asari-capa-e2c19f70.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "asari-mini-e2c19f70.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "asari-mobile-e2c19f70.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "asari-longa-e2c19f70.webp",
+    "w": 960,
+    "h": 3467
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:30:46.106Z"
+  },
+  "contalab-digital": {
+   "capa": {
+    "arquivo": "contalab-digital-capa-b175d21d.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "contalab-digital-mini-b175d21d.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "contalab-digital-mobile-b175d21d.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "contalab-digital-longa-b175d21d.webp",
+    "w": 960,
+    "h": 2913
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:29:38.958Z"
+  },
+  "ophtalmed": {
+   "capa": {
+    "arquivo": "ophtalmed-capa-d7fb32af.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "ophtalmed-mini-d7fb32af.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "ophtalmed-mobile-d7fb32af.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "ophtalmed-longa-d7fb32af.webp",
+    "w": 960,
+    "h": 2315
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:29:38.958Z"
+  },
+  "dei-solucoes": {
+   "capa": {
+    "arquivo": "dei-solucoes-capa-3a6b2e6d.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "dei-solucoes-mini-3a6b2e6d.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "dei-solucoes-mobile-3a6b2e6d.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "dei-solucoes-longa-3a6b2e6d.webp",
+    "w": 960,
+    "h": 3467
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:29:38.958Z"
+  },
+  "car-dreams": {
+   "capa": {
+    "arquivo": "car-dreams-capa-d392fa5a.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "car-dreams-mini-d392fa5a.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "car-dreams-mobile-d392fa5a.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "car-dreams-longa-d392fa5a.webp",
+    "w": 960,
+    "h": 3467
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:29:38.958Z"
+  },
+  "jbn-empreendimentos": {
+   "capa": {
+    "arquivo": "jbn-empreendimentos-capa-cd55defb.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "jbn-empreendimentos-mini-cd55defb.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "jbn-empreendimentos-mobile-cd55defb.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "jbn-empreendimentos-longa-cd55defb.webp",
+    "w": 960,
+    "h": 1915
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:29:38.958Z"
+  },
+  "jbn-consultoria": {
+   "capa": {
+    "arquivo": "jbn-consultoria-capa-b3583507.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "jbn-consultoria-mini-b3583507.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "jbn-consultoria-mobile-b3583507.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "jbn-consultoria-longa-b3583507.webp",
+    "w": 960,
+    "h": 1736
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:29:38.958Z"
+  },
+  "gfprod": {
+   "capa": {
+    "arquivo": "gfprod-capa-5373cf7f.webp",
+    "w": 1280,
+    "h": 800
+   },
+   "mini": {
+    "arquivo": "gfprod-mini-5373cf7f.webp",
+    "w": 640,
+    "h": 400
+   },
+   "mobile": {
+    "arquivo": "gfprod-mobile-5373cf7f.webp",
+    "w": 520,
+    "h": 1125
+   },
+   "longa": {
+    "arquivo": "gfprod-longa-5373cf7f.webp",
+    "w": 960,
+    "h": 1574
+   },
+   "online": true,
+   "falhas": 0,
+   "mudouEm": "2026-12-30T14:29:38.958Z"
+  }
+ }
+}

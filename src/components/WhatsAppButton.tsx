@@ -2,43 +2,34 @@
 
 import { useEffect, useState } from "react";
 import { MessageCircle } from "lucide-react";
-import { motion } from "framer-motion";
 import { getWhatsAppUrl } from "@/lib/contact";
 
+/** Aparece depois da primeira tela e some perto do rodapé, onde o contato já está visível. */
 const WhatsAppButton = () => {
-  const [nearFooter, setNearFooter] = useState(false);
+  const [visivel, setVisivel] = useState(false);
 
   useEffect(() => {
-    const footer = document.querySelector("footer");
-    if (!footer) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setNearFooter(entry.isIntersecting),
-      { rootMargin: "0px 0px -80px 0px" }
-    );
-    observer.observe(footer);
-    return () => observer.disconnect();
+    const medir = () => {
+      const rodape = document.querySelector("footer")?.getBoundingClientRect().top ?? Infinity;
+      setVisivel(window.scrollY > window.innerHeight * 0.8 && rodape > window.innerHeight * 1.5);
+    };
+    medir();
+    window.addEventListener("scroll", medir, { passive: true });
+    return () => window.removeEventListener("scroll", medir);
   }, []);
 
   return (
-    <motion.a
+    <a
       href={getWhatsAppUrl()}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-[#25D366] text-white px-5 py-3.5 rounded-full shadow-2xl hover:bg-[#128C7E] transition-all duration-300 hover:scale-105 group"
-      initial={{ opacity: 0, scale: 0.8, y: 20 }}
-      animate={
-        nearFooter
-          ? { opacity: 0, scale: 0.8, y: 20, pointerEvents: "none" }
-          : { opacity: 1, scale: 1, y: 0, pointerEvents: "auto", transition: { delay: 1, duration: 0.5 } }
-      }
-      transition={{ duration: 0.3 }}
-      aria-label="Fale pelo WhatsApp"
+      aria-label="Chamar a BauerLab no WhatsApp"
+      tabIndex={visivel ? 0 : -1}
+      aria-hidden={!visivel}
+      className={`fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#0f7a43] text-white shadow-[0_14px_28px_-10px_rgba(10,50,30,0.6)] transition-[transform,opacity] duration-300 hover:bg-[#0b6336] ${visivel ? "" : "pointer-events-none translate-y-6 opacity-0"}`}
     >
-      <MessageCircle size={22} className="fill-white" />
-      <span className="hidden sm:inline text-sm font-heading font-bold">
-        Falar com Especialista
-      </span>
-    </motion.a>
+      <MessageCircle size={24} aria-hidden />
+    </a>
   );
 };
 
