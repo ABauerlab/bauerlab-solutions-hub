@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
+import Movimento from "./Movimento";
 import WhatsAppButton from "./WhatsAppButton";
 
 const Layout = ({ children }: { children: ReactNode }) => (
@@ -10,6 +11,7 @@ const Layout = ({ children }: { children: ReactNode }) => (
     <main id="conteudo" className="flex-1">{children}</main>
     <Footer />
     <WhatsAppButton />
+    <Movimento />
   </div>
 );
 

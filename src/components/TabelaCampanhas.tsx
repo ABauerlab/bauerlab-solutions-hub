@@ -1,3 +1,4 @@
+import NumeroVivo from "@/components/NumeroVivo";
 import { campanhas } from "@/lib/campanhas";
 
 const TabelaCampanhas = () => (
@@ -19,7 +20,7 @@ const TabelaCampanhas = () => (
             <span className="text-muted-foreground">{c.objetivo}</span>
           </th>
           <td className="col-span-2 md:py-7 md:pr-6">
-            <span className="titulo text-5xl text-primary md:text-6xl">{c.ctr}</span>
+            <NumeroVivo valor={c.ctr} className="titulo text-5xl text-primary md:text-6xl" />
             <span className="ml-2 text-muted-foreground md:hidden">de CTR</span>
           </td>
           <td className="md:py-7 md:pr-6 md:text-lg">{c.custo}</td>

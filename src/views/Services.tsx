@@ -35,7 +35,7 @@ const Services = () => (
     </section>
 
     <Section className="bg-secondary">
-      <h2 className="titulo-2 max-w-[20ch]">O que costuma andar junto.</h2>
+      <h2 className="titulo-2 max-w-[13.5em]">O que costuma andar junto.</h2>
       <dl className="mt-10 grid gap-x-10 gap-y-8 md:mt-14 md:grid-cols-3">
         {combinacoes.map((c) => <div key={c.titulo}><dt className="titulo-3">{c.titulo}</dt><dd className="texto mt-2 max-w-[40ch]">{c.texto}</dd></div>)}
       </dl>
