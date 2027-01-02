@@ -1,6 +1,6 @@
 {
- "verificadoEm": "2027-01-02T06:19:47.802Z",
- "base": "https://cdn.jsdelivr.net/gh/ABauerlab/bauerlab-solutions-hub@46a970232e75d47936ad145b4c057f9a6f885489/",
+ "verificadoEm": "2027-01-02T18:26:22.226Z",
+ "base": "https://cdn.jsdelivr.net/gh/ABauerlab/bauerlab-solutions-hub@08a6eddb87694f54e1594f9e2aa8d2d507f0d8e1/",
  "sites": {
   "sua-grafica-bh": {
    "capa": {
@@ -79,53 +79,53 @@
   },
   "vista-kodara": {
    "capa": {
-    "arquivo": "vista-kodara-capa-d78a72f2.webp",
+    "arquivo": "vista-kodara-capa-a0ec399a.webp",
     "w": 1280,
     "h": 800
    },
    "mini": {
-    "arquivo": "vista-kodara-mini-d78a72f2.webp",
+    "arquivo": "vista-kodara-mini-a0ec399a.webp",
     "w": 640,
     "h": 400
    },
    "mobile": {
-    "arquivo": "vista-kodara-mobile-d78a72f2.webp",
+    "arquivo": "vista-kodara-mobile-a0ec399a.webp",
     "w": 520,
     "h": 1125
    },
    "longa": {
-    "arquivo": "vista-kodara-longa-d78a72f2.webp",
+    "arquivo": "vista-kodara-longa-a0ec399a.webp",
     "w": 960,
     "h": 3467
    },
    "online": true,
    "falhas": 0,
-   "mudouEm": "2027-01-02T06:19:47.802Z"
+   "mudouEm": "2027-01-02T18:26:22.226Z"
   },
   "fluxo-dos-mercados": {
    "capa": {
-    "arquivo": "fluxo-dos-mercados-capa-4a63b6d7.webp",
+    "arquivo": "fluxo-dos-mercados-capa-f38d7da0.webp",
     "w": 1280,
     "h": 800
    },
    "mini": {
-    "arquivo": "fluxo-dos-mercados-mini-4a63b6d7.webp",
+    "arquivo": "fluxo-dos-mercados-mini-f38d7da0.webp",
     "w": 640,
     "h": 400
    },
    "mobile": {
-    "arquivo": "fluxo-dos-mercados-mobile-4a63b6d7.webp",
+    "arquivo": "fluxo-dos-mercados-mobile-f38d7da0.webp",
     "w": 520,
     "h": 1125
    },
    "longa": {
-    "arquivo": "fluxo-dos-mercados-longa-4a63b6d7.webp",
+    "arquivo": "fluxo-dos-mercados-longa-f38d7da0.webp",
     "w": 960,
     "h": 3467
    },
    "online": true,
    "falhas": 0,
-   "mudouEm": "2027-01-02T06:19:47.802Z"
+   "mudouEm": "2027-01-02T18:26:22.226Z"
   },
   "mister-barbosa": {
    "capa": {
@@ -150,7 +150,7 @@
    },
    "online": true,
    "falhas": 0,
-   "mudouEm": "2027-01-02T06:19:47.802Z"
+   "mudouEm": "2027-01-02T18:26:22.226Z"
   },
   "parapente-arraial": {
    "capa": {
@@ -354,28 +354,28 @@
   },
   "asari": {
    "capa": {
-    "arquivo": "asari-capa-47c39901.webp",
+    "arquivo": "asari-capa-95476c46.webp",
     "w": 1280,
     "h": 800
    },
    "mini": {
-    "arquivo": "asari-mini-47c39901.webp",
+    "arquivo": "asari-mini-95476c46.webp",
     "w": 640,
     "h": 400
    },
    "mobile": {
-    "arquivo": "asari-mobile-47c39901.webp",
+    "arquivo": "asari-mobile-95476c46.webp",
     "w": 520,
     "h": 1125
    },
    "longa": {
-    "arquivo": "asari-longa-47c39901.webp",
+    "arquivo": "asari-longa-95476c46.webp",
     "w": 960,
     "h": 3467
    },
    "online": true,
    "falhas": 0,
-   "mudouEm": "2027-01-02T06:19:47.802Z"
+   "mudouEm": "2027-01-02T18:26:22.226Z"
   },
   "contalab-digital": {
    "capa": {
